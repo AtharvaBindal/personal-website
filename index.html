@@ -1192,7 +1192,9 @@
       width: 100%;
       height: 100%;
       z-index: 0;
-      pointer-events: none
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden
     }
   </style>
 </head>
@@ -1371,7 +1373,7 @@
       var track = document.querySelector('.track'), info = document.querySelector('.info'), about = document.querySelector('a[href="#about"]'), home = document.querySelector('a[href="#home"]');
       function cl(v) { return Math.max(0, Math.min(1, v)) }
       function ez(v) { return v * v * (3 - 2 * v) }
-      var big = document.querySelector('.big'), me2 = document.querySelector('.me2'), sk = document.querySelector('.skills'), work = document.querySelector('a[href="#work"]'), shade = document.querySelector('.shade'), foot = document.querySelector('footer');
+      var big = document.querySelector('.big'), me2 = document.querySelector('.me2'), sk = document.querySelector('.skills'), work = document.querySelector('a[href="#work"]'), shade = document.querySelector('.shade'), foot = document.querySelector('footer'), wd = document.getElementById('workdots');
       var ball = { r: 0, x: 0, y: 0, d: 0 }, orbsvg = document.getElementById('orbrv'), pg2 = document.getElementById('pg2'), pic = orbsvg.querySelector('image');
       function paint(oy) {
         var y = ball.y + oy, r = ball.r, clip = 'circle(' + r + 'px at ' + ball.x + 'px ' + y + 'px)';
@@ -1427,6 +1429,7 @@
         me2.style.transform = 'translate(' + (-(1 - d) * 110) + '%,0)';
         shade.style.opacity = 1 - d; foot.style.opacity = 1 - d; foot.style.visibility = d < 1 ? 'visible' : 'hidden';
         orb.parentNode.style.opacity = 1 - d; svg.style.opacity = 1 - d;
+        wd.style.opacity = d; wd.style.visibility = d > 0 ? 'visible' : 'hidden';
         hero.classList.toggle('onblue', d > .5);
       }
       work.addEventListener('click', function (ev) { ev.preventDefault(); scrollTo({ top: track.offsetTop + track.offsetHeight - innerHeight, behavior: 'smooth' }) });
@@ -1593,7 +1596,7 @@
   </script>
   <script>
     (function () {
-      /* interactive dim silver halftone dot matrix behind ATHARVA BINDAL and Work */
+      /* ultra-dim silver halftone dot matrix behind everything on the Work page only */
       var c = document.getElementById('workdots'), hero = document.querySelector('.hero');
       if (!c || !hero) return;
       var gl = c.getContext('webgl', { alpha: true, premultipliedAlpha: true }); if (!gl) return;
@@ -1643,14 +1646,14 @@
         '      float rad=sp*0.42*clamp(amp,0.05,1.05);',
         '      float d=length(uv-pos);',
         '      float core=1.0-smoothstep(rad-0.9*dpr,rad+0.9*dpr,d);',
-        '      float halo=exp(-(d*d)/max(rad*rad*2.2,1.0))*0.06*amp;',
+        '      float halo=exp(-(d*d)/max(rad*rad*2.0,1.0))*0.018*amp;',
         '      float cMix=0.5+0.5*sin(p.x*2.3-p.y*1.9+t*0.42);',
-        '      vec3 s1=vec3(0.46,0.49,0.56);',
-        '      vec3 s2=vec3(0.68,0.72,0.78);',
-        '      vec3 s3=vec3(0.84,0.87,0.92);',
+        '      vec3 s1=vec3(0.36,0.39,0.45);',
+        '      vec3 s2=vec3(0.54,0.58,0.64);',
+        '      vec3 s3=vec3(0.70,0.74,0.80);',
         '      vec3 dotCol=cMix<0.5?mix(s1,s2,cMix*2.0):mix(s2,s3,(cMix-0.5)*2.0);',
-        '      dotCol=mix(dotCol,vec3(0.95,0.97,1.00),clamp(boost*0.55,0.0,0.8));',
-        '      float lum=clamp(core*(0.05+0.25*min(amp,1.0)+boost*0.20)+halo,0.0,0.62);',
+        '      dotCol=mix(dotCol,vec3(0.84,0.88,0.94),clamp(boost*0.5,0.0,0.7));',
+        '      float lum=clamp(core*(0.018+0.085*min(amp,1.0)+boost*0.09)+halo,0.0,0.22);',
         '      col=max(col,dotCol*lum);',
         '      alpha=max(alpha,lum);',
         '    }',
@@ -1668,7 +1671,7 @@
       var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
       function heroOnScreen() {
         var b = hero.getBoundingClientRect();
-        return b.bottom > 0 && b.top < innerHeight;
+        return c.style.visibility === 'visible' && b.bottom > 0 && b.top < innerHeight;
       }
       function addRipple(px, py, strength) {
         if (still) return;
