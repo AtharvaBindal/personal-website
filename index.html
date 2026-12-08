@@ -2104,9 +2104,7 @@
       box-shadow: 0 28px 64px rgba(0, 0, 0, .78), 0 0 0 1px rgba(4, 12, 7, .9);
       z-index: var(--z, 1);
       transform:
-        translate3d(var(--push, 0px), calc(var(--ty, 0px) + var(--lift, 0px)), 0)
-        rotate(calc(var(--rot, 0deg) * var(--rmul, 1)))
-        scale(calc(var(--sc, 1) * var(--boost, 1)));
+        translate3d(var(--push, 0px), calc(var(--ty, 0px) + var(--lift, 0px)), 0) rotate(calc(var(--rot, 0deg) * var(--rmul, 1))) scale(calc(var(--sc, 1) * var(--boost, 1)));
       transition: transform .42s cubic-bezier(.22, 1, .36, 1), border-color .3s ease, box-shadow .4s ease
     }
 
@@ -2196,6 +2194,7 @@
     }
 
     @media(prefers-reduced-motion:reduce) {
+
       .gal-fcard,
       .gal-fcard img,
       .gal-fan-socials a {
@@ -2350,8 +2349,9 @@
         </button>
 
         <div class="gal-note" data-speed="10">
-          <p><strong>Hardwork</strong> is not a thing that you do — it is the <strong>way of life</strong> that you
-            <strong>cultivate</strong>, from the earliest climbs to every line of code.</p>
+          <p>"<strong>Those</strong> who cannot <strong>remember </strong> the past are
+            <strong>condemned</strong> to repeat it." <i>— George Santayana</i>
+          </p>
           <svg class="gal-sig" viewBox="0 0 180 56" fill="none" aria-hidden="true">
             <path
               d="M12 44 C26 14, 42 10, 48 38 C52 24, 68 18, 72 34 C82 14, 96 12, 102 36 C110 24, 124 20, 134 32 C146 22, 160 18, 170 24 M18 32 C54 24, 98 22, 152 28"
@@ -2447,20 +2447,30 @@
       <canvas id="fanwave" aria-hidden="true"></canvas>
       <div class="gal-fan-wrap">
         <div class="gal-fan" id="gal-fan" aria-label="Featured recent moments">
-          <button type="button" class="gal-fcard" data-fan-idx="0" style="--rot:-11deg;--ty:48px;--sc:.86;--z:1" aria-label="Open recent moment 1 of 5">
-            <img src="images/social/fan-1.jpg" alt="Atharva street-style shadow shot in denim cargo pants and slides" loading="lazy">
+          <button type="button" class="gal-fcard" data-fan-idx="0" style="--rot:-11deg;--ty:48px;--sc:.86;--z:1"
+            aria-label="Open recent moment 1 of 5">
+            <img src="images/social/fan-1.jpg" alt="Atharva street-style shadow shot in denim cargo pants and slides"
+              loading="lazy">
           </button>
-          <button type="button" class="gal-fcard" data-fan-idx="1" style="--rot:-5.5deg;--ty:20px;--sc:.93;--z:2" aria-label="Open recent moment 2 of 5">
-            <img src="images/social/fan-3.webp" alt="Atharva wearing glowing LED shutter glasses and white headphones at night" loading="lazy">
+          <button type="button" class="gal-fcard" data-fan-idx="1" style="--rot:-5.5deg;--ty:20px;--sc:.93;--z:2"
+            aria-label="Open recent moment 2 of 5">
+            <img src="images/social/fan-3.webp"
+              alt="Atharva wearing glowing LED shutter glasses and white headphones at night" loading="lazy">
           </button>
-          <button type="button" class="gal-fcard" data-fan-idx="2" style="--rot:0deg;--ty:0px;--sc:1;--z:3" aria-label="Open recent moment 3 of 5">
-            <img src="images/social/fan-2.jpg" alt="Blue acoustic guitar and Superman cap on patterned bedsheet" loading="lazy">
+          <button type="button" class="gal-fcard" data-fan-idx="2" style="--rot:0deg;--ty:0px;--sc:1;--z:3"
+            aria-label="Open recent moment 3 of 5">
+            <img src="images/social/fan-2.jpg" alt="Blue acoustic guitar and Superman cap on patterned bedsheet"
+              loading="lazy">
           </button>
-          <button type="button" class="gal-fcard" data-fan-idx="3" style="--rot:5.5deg;--ty:20px;--sc:.93;--z:2" aria-label="Open recent moment 4 of 5">
-            <img src="images/social/fan-4.webp" alt="Golden-hour mirror selfie portrait of Atharva in glasses" loading="lazy">
+          <button type="button" class="gal-fcard" data-fan-idx="3" style="--rot:5.5deg;--ty:20px;--sc:.93;--z:2"
+            aria-label="Open recent moment 4 of 5">
+            <img src="images/social/fan-4.webp" alt="Golden-hour mirror selfie portrait of Atharva in glasses"
+              loading="lazy">
           </button>
-          <button type="button" class="gal-fcard" data-fan-idx="4" style="--rot:11deg;--ty:48px;--sc:.86;--z:1" aria-label="Open recent moment 5 of 5">
-            <img src="images/social/fan-5.webp" alt="Atharva in a navy track jacket with white headphones on a field at night" loading="lazy">
+          <button type="button" class="gal-fcard" data-fan-idx="4" style="--rot:11deg;--ty:48px;--sc:.86;--z:1"
+            aria-label="Open recent moment 5 of 5">
+            <img src="images/social/fan-5.webp"
+              alt="Atharva in a navy track jacket with white headphones on a field at night" loading="lazy">
           </button>
         </div>
         <p class="gal-fan-caption">Follow Atharva on social media</p>
