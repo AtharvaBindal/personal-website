@@ -102,26 +102,31 @@ footer.sitefoot{padding:20px 5vw !important;gap:6px}
 .sitefoot strong{font-size:22px}
 .sitefoot>*{padding-top:2px;padding-bottom:2px}
 @media(max-width:640px){footer.sitefoot{padding-bottom:120px !important}}
+.cw{bottom:0}
+.cw-btn{width:170px;background:none;box-shadow:none;border-radius:0;overflow:visible}
+.cw-btn img{display:block;width:100%;transform-origin:50% 100%;transition:transform .3s}
+.cw.wait .cw-btn img{transform:scale(1.15);transition:transform 3s linear}
+@media(max-width:640px){.cw-btn{width:104px}footer.sitefoot{padding-bottom:20px !important}}
 </style></head><body>
 <div class="top"><a href="index.html">&larr; Back to home</a></div>
-<main><h1><span>Atharva</span><span>Bindal</span></h1><h2>Contact me</h2><p>Hover over or tap the character at the bottom right for three seconds.</p></main>
+<main><h1><span>Atharva</span><span>Bindal</span></h1><h2>Contact me</h2><p>Hover over or tap the picture at the bottom right for three seconds.</p></main>
 <footer class="sitefoot"><strong>Atharva Bindal</strong><nav aria-label="Footer"><a href="https://www.instagram.com/just.atharva._/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/atharva-bindal-6a8579378/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/AtharvaBindal" target="_blank" rel="noopener">GitHub</a><a href="contact.html">Contact me</a></nav><small>&copy; 2026 Atharva Bindal. All rights reserved.</small></footer>
 <div class="cw-blur"></div>
 <div class="cw">
 <div class="cw-links"><a href="https://www.instagram.com/just.atharva._/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><img src="images/instagram.png" alt=""></a><a href="https://www.linkedin.com/in/atharva-bindal-6a8579378/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><img src="images/linkedin.png" alt=""></a><a href="https://github.com/AtharvaBindal" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><img src="images/github.png" alt=""></a></div>
-<button type="button" class="cw-btn" aria-label="Contact me" aria-expanded="false"><video src="images/contact.mp4" muted playsinline preload="auto"></video></button>
+<button type="button" class="cw-btn" aria-label="Contact me" aria-expanded="false"><img src="images/contact.png" alt=""></button>
 </div>
 <script>
 (function(){
-var blur=document.querySelector('.cw-blur'),box=document.querySelector('.cw'),btn=box.querySelector('.cw-btn'),v=box.querySelector('video'),timer=null,away=null;
+var blur=document.querySelector('.cw-blur'),box=document.querySelector('.cw'),btn=box.querySelector('.cw-btn'),timer=null,away=null;
 function enter(){
   clearTimeout(away);
   if(timer||box.classList.contains('open'))return;
-  var p=v.play();if(p)p.catch(function(){});
+  box.classList.add('wait');
   timer=setTimeout(function(){timer=null;box.classList.add('open');blur.classList.add('on');btn.setAttribute('aria-expanded','true')},3000);
 }
 function reset(){
-  clearTimeout(timer);timer=null;v.pause();v.currentTime=0;
+  clearTimeout(timer);timer=null;box.classList.remove('wait');
   box.classList.remove('open');blur.classList.remove('on');btn.setAttribute('aria-expanded','false');
 }
 function leave(){if(!box.classList.contains('open'))reset()}
@@ -138,6 +143,14 @@ btn.addEventListener('click',enter);
 btn.addEventListener('focus',enter);
 box.addEventListener('focusout',function(e){if(!box.contains(e.relatedTarget))reset()});
 document.addEventListener('pointerdown',function(e){if(!box.contains(e.target))reset()});
+})();
+</script>
+<script>
+(function(){
+/* the contact picture sits at the screen bottom, then rides on top of the footer */
+var box=document.querySelector('.cw'),foot=document.querySelector('.sitefoot');
+function sit(){box.style.bottom=Math.max(0,innerHeight-foot.getBoundingClientRect().top)+'px'}
+addEventListener('scroll',sit,{passive:true});addEventListener('resize',sit);addEventListener('load',sit);sit();
 })();
 </script>
 </body></html>
