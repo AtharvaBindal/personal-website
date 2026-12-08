@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact | Atharva Bindal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;900&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#111;color:#fff;font-family:Archivo,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.top{padding:28px 5vw}
+main{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 5vw 120px}
+h1{font-weight:900;font-size:clamp(56px,15vw,220px);line-height:.86;text-transform:uppercase}
+h1 span{display:block}
+h1 span+span{color:transparent;-webkit-text-stroke:2px #fff}
+h2{margin-top:30px;color:#ff4b57}
+main p{margin-top:10px;color:#bbb}
+.dock{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;gap:12px;z-index:5}
+#call{width:68px;height:68px;border-radius:50%;border:0;cursor:pointer;background:#d1101f;display:grid;place-items:center;position:relative}
+#call::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:3px solid transparent}
+.loading #call::after{border-color:#ffd426 #ffd426 #ffd426 transparent;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.links{display:none;flex-direction:column;align-items:flex-end;gap:12px}
+.open .links{display:flex}
+.links a{display:flex;align-items:center;gap:10px;font-size:14px}
+.links img{width:54px;height:54px;padding:13px;border-radius:50%;background:#fff}
+footer.sitefoot{position:static;display:flex;flex-direction:column;align-items:center;gap:14px;padding:44px 5vw;border-top:1px solid #333;font-size:14px;text-align:center}
+.sitefoot strong{font-weight:900;font-size:28px;text-transform:uppercase}
+.sitefoot nav{position:static;display:flex;flex-wrap:wrap;justify-content:center;gap:20px;padding:0}
+.sitefoot a{color:#ddd;margin:0}
+footer.sitefoot{background:#111 url(images/pattern.png) repeat;background-size:420px;border-top:0;position:relative}
+.sitefoot>*{background:#111;padding:8px 18px;border-radius:8px}
+footer.sitefoot{background:linear-gradient(90deg,transparent,#111 42%,#111 58%,transparent),#111 url(images/pattern.png) repeat;background-size:100% 100%,640px}
+.sitefoot>*{background:none}
+
+/* Horizontal-overflow fix */
+html,body{
+  width:100%;
+  max-width:100%;
+  overflow-x:clip;
+}
+@supports not (overflow:clip){
+  html,body{overflow-x:hidden}
+}
+body{min-width:0}
+.top,main,footer.sitefoot{
+  max-width:100%;
+}
+main{min-width:0}
+h1{
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+.dock{
+  max-width:calc(100vw - 24px);
+}
+.sitefoot nav{
+  max-width:100%;
+}
+
+
+/* Updated subtle charcoal footer texture */
+footer.sitefoot{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background-color:#111114 !important;
+  background-image:url("images/pattern.png") !important;
+  background-repeat:repeat !important;
+  background-size:420px auto !important;
+  border-top:0 !important;
+}
+footer.sitefoot>*{position:relative;z-index:1;background:transparent !important}
+
+/* footer: sit flush, seamless pattern fading towards the centre */
+footer.sitefoot{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:100%;margin:0;align-items:center;background-image:linear-gradient(90deg,transparent,#111114 42%,#111114 58%,transparent),url("images/pattern.png") !important;background-repeat:no-repeat,repeat !important;background-size:100% 100%,640px 640px !important}
+.cw{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:20;display:flex;flex-direction:column;align-items:center;gap:10px}
+.cw-btn{width:140px;padding:0;border:0;border-radius:18px;overflow:hidden;background:#fff;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.cw-btn video{display:block;width:100%;pointer-events:none}
+.cw-links{display:flex;gap:10px;visibility:hidden}
+.cw-links a{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;margin:0;opacity:0;transform:translateY(60px) scale(.2);transition:.35s cubic-bezier(.2,1.5,.4,1)}
+.cw-links img{width:32px;height:32px;object-fit:contain}
+.cw.open .cw-links{visibility:visible}
+.cw.open .cw-links a{opacity:1;transform:none}
+.cw.open .cw-links a:nth-child(2){transition-delay:.08s}
+.cw.open .cw-links a:nth-child(3){transition-delay:.16s}
+@media(max-width:640px){.cw-btn{width:96px}.cw-links{gap:6px}.cw-links a{width:40px;height:40px}}
+.sitefoot{padding-bottom:230px !important}
+.cw-blur{position:fixed;inset:0;z-index:19;background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.cw-blur.on{opacity:1;visibility:visible}
+.cw-links{display:block;position:absolute;left:50%;top:50%;gap:0}
+.cw-links a{position:absolute;width:68px;height:68px;margin:-34px 0 0 -34px;transform:translate(0,0) scale(.2)}
+.cw-links img{width:46px;height:46px}
+.cw-btn{position:relative;z-index:1}
+.cw.open .cw-links a:nth-child(1){transform:translate(-225px,0)}
+.cw.open .cw-links a:nth-child(2){transform:translate(-165px,-165px)}
+.cw.open .cw-links a:nth-child(3){transform:translate(0,-225px)}
+@media(max-width:640px){.cw-links a{width:54px;height:54px;margin:-27px 0 0 -27px}.cw-links img{width:36px;height:36px}
+.cw.open .cw-links a:nth-child(1){transform:translate(-145px,0)}
+.cw.open .cw-links a:nth-child(2){transform:translate(-108px,-108px)}
+.cw.open .cw-links a:nth-child(3){transform:translate(0,-145px)}}
+footer.sitefoot{padding:20px 5vw !important;gap:6px}
+.sitefoot strong{font-size:22px}
+.sitefoot>*{padding-top:2px;padding-bottom:2px}
+@media(max-width:640px){footer.sitefoot{padding-bottom:120px !important}}
+</style></head><body>
+<div class="top"><a href="index.html">&larr; Back to home</a></div>
+<main><h1><span>Atharva</span><span>Bindal</span></h1><h2>Contact me</h2><p>Hover over or tap the character at the bottom right for three seconds.</p></main>
+<footer class="sitefoot"><strong>Atharva Bindal</strong><nav aria-label="Footer"><a href="https://www.instagram.com/just.atharva._/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/atharva-bindal-6a8579378/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/AtharvaBindal" target="_blank" rel="noopener">GitHub</a><a href="contact.html">Contact me</a></nav><small>&copy; 2026 Atharva Bindal. All rights reserved.</small></footer>
+<div class="cw-blur"></div>
+<div class="cw">
+<div class="cw-links"><a href="https://www.instagram.com/just.atharva._/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><img src="images/instagram.png" alt=""></a><a href="https://www.linkedin.com/in/atharva-bindal-6a8579378/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><img src="images/linkedin.png" alt=""></a><a href="https://github.com/AtharvaBindal" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><img src="images/github.png" alt=""></a></div>
+<button type="button" class="cw-btn" aria-label="Contact me" aria-expanded="false"><video src="images/contact.mp4" muted playsinline preload="auto"></video></button>
+</div>
+<script>
+(function(){
+var blur=document.querySelector('.cw-blur'),box=document.querySelector('.cw'),btn=box.querySelector('.cw-btn'),v=box.querySelector('video'),timer=null,away=null;
+function enter(){
+  clearTimeout(away);
+  if(timer||box.classList.contains('open'))return;
+  var p=v.play();if(p)p.catch(function(){});
+  timer=setTimeout(function(){timer=null;box.classList.add('open');blur.classList.add('on');btn.setAttribute('aria-expanded','true')},3000);
+}
+function reset(){
+  clearTimeout(timer);timer=null;v.pause();v.currentTime=0;
+  box.classList.remove('open');blur.classList.remove('on');btn.setAttribute('aria-expanded','false');
+}
+function leave(){if(!box.classList.contains('open'))reset()}
+/* once open: close on a click on the blur, Escape, or the pointer moving well away */
+addEventListener('pointermove',function(e){
+  if(e.pointerType==='touch'||!box.classList.contains('open'))return;
+  var r=btn.getBoundingClientRect();
+  if(Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)>340)reset();
+});
+addEventListener('keydown',function(e){if(e.key==='Escape')reset()});
+box.addEventListener('pointerenter',function(e){if(e.pointerType!=='touch')enter()});
+box.addEventListener('pointerleave',function(e){if(e.pointerType!=='touch')leave()});
+btn.addEventListener('click',enter);
+btn.addEventListener('focus',enter);
+box.addEventListener('focusout',function(e){if(!box.contains(e.relatedTarget))reset()});
+document.addEventListener('pointerdown',function(e){if(!box.contains(e.target))reset()});
+})();
+</script>
+</body></html>
