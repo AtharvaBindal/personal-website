@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Atharva Bindal</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&display=swap">
   <style>
     :root {
       color-scheme: dark;
@@ -1196,6 +1196,979 @@
       opacity: 0;
       visibility: hidden
     }
+
+    .mpill {
+      position: fixed;
+      left: max(18px, env(safe-area-inset-left, 0px));
+      bottom: max(18px, env(safe-area-inset-bottom, 0px));
+      z-index: 18;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100vw - 36px);
+      padding: 6px 14px 6px 7px;
+      border-radius: 999px;
+      background: rgba(10, 14, 24, .74);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(127, 176, 255, .36);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, .48);
+      color: #fff;
+      font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+      user-select: none;
+      transition: border-color .25s ease, transform .25s ease
+    }
+
+    .mpill:hover {
+      border-color: rgba(127, 176, 255, .7)
+    }
+
+    .mpill-btn {
+      width: 32px;
+      height: 32px;
+      flex: none;
+      border: 0;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+      position: relative;
+      transition: transform .2s ease, background-color .2s ease
+    }
+
+    .mpill-btn:hover {
+      transform: scale(1.06)
+    }
+
+    .mpill-btn:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 2px
+    }
+
+    .mpill.needs-tap .mpill-btn::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid rgba(127, 176, 255, .75);
+      animation: mpill-pulse 1.6s ease-out infinite
+    }
+
+    .mpill-ico {
+      width: 15px;
+      height: 15px;
+      display: block
+    }
+
+    .mpill-ico-pause {
+      display: none
+    }
+
+    .mpill.is-playing .mpill-ico-play {
+      display: none
+    }
+
+    .mpill.is-playing .mpill-ico-pause {
+      display: block
+    }
+
+    .mpill-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.15
+    }
+
+    .mpill-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .mpill-sub {
+      font-size: 10px;
+      color: var(--mute);
+      margin-top: 2px;
+      white-space: nowrap
+    }
+
+    .mpill-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 13px;
+      margin-left: 2px
+    }
+
+    .mpill-bars i {
+      display: block;
+      width: 2.5px;
+      height: 4px;
+      border-radius: 2px;
+      background: #7fb0ff;
+      opacity: .55
+    }
+
+    .mpill.is-playing .mpill-bars i {
+      opacity: 1;
+      animation: mpill-eq .85s ease-in-out infinite alternate
+    }
+
+    .mpill.is-playing .mpill-bars i:nth-child(2) {
+      animation-delay: .22s
+    }
+
+    .mpill.is-playing .mpill-bars i:nth-child(3) {
+      animation-delay: .44s
+    }
+
+    @keyframes mpill-eq {
+      0% {
+        height: 3px
+      }
+
+      100% {
+        height: 13px
+      }
+    }
+
+    @keyframes mpill-pulse {
+      0% {
+        transform: scale(.95);
+        opacity: .9
+      }
+
+      100% {
+        transform: scale(1.38);
+        opacity: 0
+      }
+    }
+
+    @media(max-width:640px) {
+      .mpill {
+        left: max(12px, env(safe-area-inset-left, 0px));
+        padding: 5px 11px 5px 6px;
+        gap: 8px
+      }
+
+      .mpill-btn {
+        width: 28px;
+        height: 28px
+      }
+
+      .mpill-title {
+        font-size: 11px
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      .mpill.needs-tap .mpill-btn::after,
+      .mpill.is-playing .mpill-bars i {
+        animation: none
+      }
+    }
+
+    /* Editorial Black & Purple Gallery (between Work and Projects) */
+    .gallery {
+      --gb: #07050b;
+      --gb2: #120922;
+      --gp: #a855f7;
+      --gp2: #c084fc;
+      --gp3: #6b21a8;
+      --gt: #f5f3ff;
+      --gm: #a499bd;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 75% 45% at 15% 18%, rgba(168, 85, 247, .14), transparent 70%),
+        radial-gradient(ellipse 65% 45% at 85% 65%, rgba(107, 33, 168, .18), transparent 70%),
+        linear-gradient(180deg, #0b0713 0%, var(--gb) 14%, #09060f 88%, #111 100%);
+      color: var(--gt);
+      padding: clamp(88px, 11vw, 150px) 5vw clamp(96px, 12vw, 160px)
+    }
+
+    .gal-topo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .55
+    }
+
+    .gal-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1320px;
+      margin: 0 auto
+    }
+
+    .gal-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: clamp(56px, 8vw, 110px)
+    }
+
+    .gal-crest {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: clamp(28px, 4vw, 48px)
+    }
+
+    .gal-crest svg {
+      width: 44px;
+      height: 30px;
+      color: var(--gp2)
+    }
+
+    .gal-kicker {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      color: var(--gm)
+    }
+
+    .gal-quote {
+      font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+      font-weight: 900;
+      font-size: clamp(32px, 5.6vw, 82px);
+      line-height: .94;
+      letter-spacing: -.025em;
+      text-transform: uppercase;
+      max-width: 18ch;
+      color: var(--gt)
+    }
+
+    .gal-line {
+      position: relative;
+      display: inline-block;
+      overflow: hidden;
+      padding: .03em .06em;
+      margin: .02em 0;
+      vertical-align: bottom
+    }
+
+    .gal-line-txt {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(18%);
+      transition: opacity .5s ease, transform .6s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    .gal-line em {
+      font-style: normal;
+      color: var(--gp2)
+    }
+
+    .gal-wipe {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, var(--gp3), var(--gp));
+      transform: scaleX(0);
+      transform-origin: left center;
+      pointer-events: none;
+      z-index: 2
+    }
+
+    .gal-quote.is-in .gal-line-txt {
+      opacity: 1;
+      transform: none;
+      transition-delay: calc(var(--d, 0) * .12s + .24s)
+    }
+
+    .gal-quote.is-in .gal-wipe {
+      animation: gal-sweep .78s cubic-bezier(.77, 0, .18, 1) calc(var(--d, 0) * .12s) both
+    }
+
+    @keyframes gal-sweep {
+      0% {
+        transform: scaleX(0);
+        transform-origin: left center
+      }
+
+      45% {
+        transform: scaleX(1);
+        transform-origin: left center
+      }
+
+      55% {
+        transform: scaleX(1);
+        transform-origin: right center
+      }
+
+      100% {
+        transform: scaleX(0);
+        transform-origin: right center
+      }
+    }
+
+    .gal-subhint {
+      margin-top: clamp(22px, 3vw, 34px);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(192, 132, 252, .28);
+      background: rgba(18, 9, 34, .75);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gp2)
+    }
+
+    .gal-subhint::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gp);
+      box-shadow: 0 0 10px var(--gp)
+    }
+
+    /* Scattered Editorial Stage */
+    .gal-stage {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: clamp(28px, 4vw, 52px) clamp(16px, 2.6vw, 34px);
+      align-items: start
+    }
+
+    .gal-note {
+      grid-column: 5 / span 4;
+      align-self: center;
+      padding: 18px 8px;
+      text-align: left
+    }
+
+    .gal-note p {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: clamp(18px, 1.9vw, 25px);
+      line-height: 1.45;
+      color: #e9ddff
+    }
+
+    .gal-note p strong {
+      font-family: Archivo, Arial, sans-serif;
+      font-style: normal;
+      font-weight: 900;
+      color: var(--gp2);
+      letter-spacing: -.01em
+    }
+
+    .gal-sig {
+      margin-top: 14px;
+      width: 116px;
+      height: 36px;
+      color: var(--gp);
+      display: block
+    }
+
+    .gal-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      background: none;
+      border: 0;
+      padding: 0;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      will-change: transform
+    }
+
+    .gal-card:focus-visible {
+      outline: 2px solid var(--gp2);
+      outline-offset: 8px;
+      border-radius: 10px
+    }
+
+    .gal-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gm)
+    }
+
+    .gal-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gp3), var(--gp));
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      white-space: nowrap
+    }
+
+    .gal-frame {
+      display: block;
+      position: relative;
+      width: 100%;
+      aspect-ratio: var(--ar, 3/4);
+      border-radius: 10px;
+      background: #140d21;
+      border: 1px solid rgba(192, 132, 252, .22);
+      box-shadow:
+        6px 6px 0 -1px #170d29,
+        6px 6px 0 0 rgba(168, 85, 247, .38),
+        12px 12px 0 -1px #10081d,
+        12px 12px 0 0 rgba(168, 85, 247, .22),
+        0 18px 40px rgba(0, 0, 0, .55);
+      overflow: hidden;
+      transition: transform .4s cubic-bezier(.22, 1, .36, 1), border-color .3s ease, box-shadow .4s ease
+    }
+
+    .gal-card.is-clip .gal-frame {
+      box-shadow: 0 18px 40px rgba(0, 0, 0, .55), 0 0 0 1px rgba(168, 85, 247, .28)
+    }
+
+    .gal-card:hover .gal-frame,
+    .gal-card:focus-visible .gal-frame {
+      transform: translateY(-6px);
+      border-color: var(--gp2);
+      box-shadow:
+        8px 8px 0 -1px #1c0f33,
+        8px 8px 0 0 rgba(192, 132, 252, .55),
+        16px 16px 0 -1px #120922,
+        16px 16px 0 0 rgba(168, 85, 247, .35),
+        0 26px 56px rgba(168, 85, 247, .24)
+    }
+
+    .gal-frame img,
+    .gal-frame video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .6s cubic-bezier(.22, 1, .36, 1), filter .4s ease
+    }
+
+    .gal-card:hover .gal-frame img,
+    .gal-card:hover .gal-frame video {
+      transform: scale(1.04)
+    }
+
+    .gal-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 28px 14px 12px;
+      background: linear-gradient(to top, rgba(7, 5, 11, .9), rgba(7, 5, 11, .45) 60%, transparent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      opacity: .92;
+      transition: opacity .3s ease
+    }
+
+    .gal-open {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--gp2)
+    }
+
+    .gal-arrow {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(168, 85, 247, .22);
+      border: 1px solid rgba(192, 132, 252, .48);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      transition: background-color .25s ease, transform .25s ease
+    }
+
+    .gal-card:hover .gal-arrow {
+      background: var(--gp);
+      transform: translate(2px, -2px)
+    }
+
+    /* Editorial asymmetric placement (desktop 12-col) */
+    .gal-slot-1 {
+      grid-column: 1 / span 3;
+      margin-top: 24px;
+      --ar: 2/3
+    }
+
+    .gal-slot-2 {
+      grid-column: 9 / span 4;
+      margin-top: -10px;
+      --ar: 3/4
+    }
+
+    .gal-slot-3 {
+      grid-column: 1 / span 4;
+      margin-top: 12px;
+      --ar: 4/3
+    }
+
+    .gal-slot-4 {
+      grid-column: 6 / span 4;
+      margin-top: -36px;
+      --ar: 2/3
+    }
+
+    .gal-slot-5 {
+      grid-column: 10 / span 3;
+      margin-top: 64px;
+      --ar: 2/3
+    }
+
+    .gal-slot-6 {
+      grid-column: 2 / span 3;
+      margin-top: 10px;
+      --ar: 2/3
+    }
+
+    .gal-slot-7 {
+      grid-column: 5 / span 3;
+      margin-top: 84px;
+      --ar: 2/3
+    }
+
+    .gal-slot-8 {
+      grid-column: 9 / span 4;
+      margin-top: 4px;
+      --ar: 2/3
+    }
+
+    .gal-slot-9 {
+      grid-column: 2 / span 4;
+      margin-top: 12px;
+      --ar: 2/3
+    }
+
+    .gal-slot-10 {
+      grid-column: 8 / span 3;
+      margin-top: 38px;
+      --ar: 1/1
+    }
+
+    @media(max-width:960px) {
+      .gal-stage {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 20px
+      }
+
+      .gal-note {
+        grid-column: 1 / -1;
+        order: -1;
+        text-align: center;
+        padding: 0 0 12px
+      }
+
+      .gal-sig {
+        margin: 12px auto 0
+      }
+
+      .gal-card[class*="gal-slot-"] {
+        grid-column: auto;
+        margin-top: 0
+      }
+    }
+
+    @media(max-width:560px) {
+      .gal-stage {
+        grid-template-columns: 1fr;
+        gap: 28px
+      }
+
+      .gal-quote {
+        font-size: clamp(26px, 8.6vw, 44px)
+      }
+    }
+
+    /* Album Lightbox Modal */
+    .gal-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      background: rgba(7, 5, 11, .95);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      color: #f5f3ff;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity .28s ease, visibility .28s ease
+    }
+
+    .gal-modal.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto
+    }
+
+    .gal-mhead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 5vw;
+      border-bottom: 1px solid rgba(168, 85, 247, .24);
+      background: rgba(14, 8, 26, .86)
+    }
+
+    .gal-mtitle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0
+    }
+
+    .gal-mbadge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #6b21a8, #a855f7);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      white-space: nowrap
+    }
+
+    .gal-mtitle {
+      font-size: clamp(16px, 2.2vw, 22px);
+      font-weight: 900;
+      letter-spacing: -.01em;
+      text-transform: uppercase
+    }
+
+    .gal-mcount {
+      font-size: 12px;
+      color: #b7a9d6;
+      white-space: nowrap
+    }
+
+    .gal-mactions {
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .gal-mbtn {
+      font: 700 12px Archivo, Arial, sans-serif;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #f5f3ff;
+      background: rgba(168, 85, 247, .14);
+      border: 1px solid rgba(192, 132, 252, .35);
+      border-radius: 999px;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: background-color .2s ease, border-color .2s ease
+    }
+
+    .gal-mbtn:hover,
+    .gal-mbtn:focus-visible {
+      background: #a855f7;
+      border-color: #d8b4fe;
+      outline: none
+    }
+
+    .gal-mbtn.is-close {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      line-height: 1
+    }
+
+    .gal-mbody {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 5vw 36px
+    }
+
+    .gal-mgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+      gap: 16px;
+      max-width: 1280px;
+      margin: 0 auto
+    }
+
+    .gal-mitem {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #140c24;
+      border: 1px solid rgba(168, 85, 247, .24);
+      cursor: pointer;
+      padding: 0;
+      display: block;
+      width: 100%;
+      aspect-ratio: 4/5;
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease
+    }
+
+    .gal-mitem:hover,
+    .gal-mitem:focus-visible {
+      transform: translateY(-4px);
+      border-color: #d8b4fe;
+      box-shadow: 0 12px 30px rgba(168, 85, 247, .28);
+      outline: none
+    }
+
+    .gal-mitem img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .gal-mitem span {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(7, 5, 11, .82);
+      border: 1px solid rgba(192, 132, 252, .35);
+      color: #e9d5ff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .08em
+    }
+
+    .gal-mfocus {
+      max-width: 1100px;
+      height: 100%;
+      margin: 0 auto;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px
+    }
+
+    .gal-mfocus.active {
+      display: flex
+    }
+
+    .gal-mgrid.hidden {
+      display: none
+    }
+
+    .gal-mstage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-height: 70vh
+    }
+
+    .gal-mstage img,
+    .gal-mstage video {
+      max-width: 100%;
+      max-height: 68vh;
+      border-radius: 12px;
+      border: 1px solid rgba(192, 132, 252, .32);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .75);
+      background: #0d0718;
+      object-fit: contain
+    }
+
+    .gal-mnav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center
+    }
+
+    .gal-mfoot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 5vw;
+      border-top: 1px solid rgba(168, 85, 247, .2);
+      background: rgba(14, 8, 26, .86)
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      .gal-line-txt,
+      .gal-wipe,
+      .gal-frame,
+      .gal-frame img {
+        animation: none !important;
+        transition: none !important
+      }
+
+      .gal-line-txt {
+        opacity: 1 !important;
+        transform: none !important
+      }
+
+      .gal-wipe {
+        display: none
+      }
+    }
+
+    /* Fanned Social Photo Stack */
+    .gal-fan-wrap {
+      margin-top: clamp(72px, 10vw, 132px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center
+    }
+
+    .gal-fan {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 34px 16px 46px;
+      max-width: 100%
+    }
+
+    .gal-fcard {
+      position: relative;
+      flex: none;
+      width: clamp(140px, 16.5vw, 224px);
+      aspect-ratio: 9 / 14;
+      margin: 0 -22px;
+      padding: 0;
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #120922;
+      border: 1.5px solid rgba(192, 132, 252, .28);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, .68), 0 0 0 1px rgba(10, 6, 18, .85);
+      z-index: var(--z, 1);
+      transform:
+        translate3d(var(--push, 0px), calc(var(--ty, 0px) + var(--lift, 0px)), 0)
+        rotate(calc(var(--rot, 0deg) * var(--rmul, 1)))
+        scale(calc(var(--sc, 1) * var(--boost, 1)));
+      transition: transform .42s cubic-bezier(.22, 1, .36, 1), border-color .3s ease, box-shadow .4s ease
+    }
+
+    .gal-fcard:focus-visible {
+      outline: 2px solid #d8b4fe;
+      outline-offset: 4px
+    }
+
+    .gal-fcard.is-active {
+      --lift: -18px;
+      --boost: 1.07;
+      --rmul: .35;
+      z-index: 10;
+      border-color: #d8b4fe;
+      box-shadow: 0 28px 64px rgba(168, 85, 247, .38), 0 0 0 1px rgba(216, 180, 254, .65)
+    }
+
+    .gal-fcard img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      transition: transform .5s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    .gal-fcard.is-active img {
+      transform: scale(1.03)
+    }
+
+    .gal-fan-caption {
+      margin-top: 6px;
+      font-size: clamp(14px, 1.35vw, 17px);
+      font-weight: 500;
+      letter-spacing: .01em;
+      color: #e9ddff
+    }
+
+    .gal-fan-socials {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px
+    }
+
+    .gal-fan-socials a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(192, 132, 252, .34);
+      background: rgba(18, 9, 34, .78);
+      color: #f5f3ff;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      transition: background-color .22s ease, border-color .22s ease, transform .22s ease
+    }
+
+    .gal-fan-socials a:hover,
+    .gal-fan-socials a:focus-visible {
+      background: var(--gp);
+      border-color: #d8b4fe;
+      transform: translateY(-2px);
+      outline: none
+    }
+
+    @media(max-width:640px) {
+      .gal-fan {
+        padding: 22px 6px 34px
+      }
+
+      .gal-fcard {
+        width: clamp(86px, 23vw, 128px);
+        margin: 0 -15px;
+        border-radius: 13px
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .gal-fcard,
+      .gal-fcard img,
+      .gal-fan-socials a {
+        transition: none !important
+      }
+    }
   </style>
 </head>
 
@@ -1287,6 +2260,182 @@
         </footer>
     </main>
   </div>
+  <section class="gallery" id="gallery" aria-labelledby="gal-quote-heading">
+    <svg class="gal-topo" viewBox="0 0 1440 1600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="rgba(168, 85, 247, 0.16)" stroke-width="1.2">
+        <path d="M-80 120 C 260 40, 480 260, 860 160 S 1280 40, 1520 190" />
+        <path d="M-80 210 C 240 130, 500 340, 880 250 S 1300 140, 1520 290" />
+        <path d="M-80 310 C 220 240, 530 430, 900 350 S 1320 250, 1520 400" />
+        <path d="M-80 540 C 310 430, 620 680, 960 560 S 1320 420, 1520 610" />
+        <path d="M-80 650 C 290 540, 600 790, 950 670 S 1340 530, 1520 720" />
+        <path d="M-80 780 C 260 680, 580 910, 940 790 S 1350 660, 1520 840" />
+        <path d="M-80 1020 C 340 900, 640 1160, 1020 1030 S 1340 920, 1520 1090" />
+        <path d="M-80 1140 C 320 1020, 660 1280, 1040 1150 S 1360 1040, 1520 1210" />
+        <path d="M-80 1280 C 300 1160, 680 1420, 1060 1290 S 1380 1180, 1520 1360" />
+        <path d="M-80 1430 C 320 1320, 700 1540, 1080 1420 S 1380 1320, 1520 1490" />
+      </g>
+      <g fill="none" stroke="rgba(192, 132, 252, 0.1)" stroke-width="1">
+        <ellipse cx="260" cy="480" rx="280" ry="170" transform="rotate(-14 260 480)" />
+        <ellipse cx="260" cy="480" rx="190" ry="110" transform="rotate(-14 260 480)" />
+        <ellipse cx="1160" cy="960" rx="320" ry="190" transform="rotate(12 1160 960)" />
+        <ellipse cx="1160" cy="960" rx="220" ry="125" transform="rotate(12 1160 960)" />
+      </g>
+    </svg>
+    <div class="gal-inner">
+      <div class="gal-head">
+        <div class="gal-crest">
+          <svg viewBox="0 0 64 42" fill="none" aria-hidden="true">
+            <path
+              d="M6 36 L18 6 L28 36 M10 26 H24 M34 6 H48 C54 6 58 10 58 14.5 C58 18.5 55 21 51 22 C56 23 59 26.5 59 31 C59 36.5 54 36 47 36 H34 Z M41 12 V20 H47 C50 20 52 18.5 52 16 C52 13.5 50 12 47 12 Z M41 25 V31 H48 C51 31 53 29.8 53 28 C53 26.2 51 25 48 25 Z"
+              stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="gal-kicker">Archive // Chapters &amp; Roots</span>
+        </div>
+        <h2 class="gal-quote" id="gal-quote-heading"
+          aria-label="Hardwork is not a thing that you do it is the way of life that you cultivate">
+          <span class="gal-line" style="--d:0"><span class="gal-line-txt"><em>Hardwork</em> is not</span><span
+              class="gal-wipe" aria-hidden="true"></span></span><br>
+          <span class="gal-line" style="--d:1"><span class="gal-line-txt">a thing that you do</span><span
+              class="gal-wipe" aria-hidden="true"></span></span><br>
+          <span class="gal-line" style="--d:2"><span class="gal-line-txt">it is the <em>way of life</em></span><span
+              class="gal-wipe" aria-hidden="true"></span></span><br>
+          <span class="gal-line" style="--d:3"><span class="gal-line-txt">that you <em>cultivate</em></span><span
+              class="gal-wipe" aria-hidden="true"></span></span>
+        </h2>
+        <div class="gal-subhint">One cover per chapter — click any frame to view all photos</div>
+      </div>
+
+      <div class="gal-stage" id="gal-stage">
+        <button type="button" class="gal-card gal-slot-1" data-album="climbing-baby" data-speed="-18">
+          <span class="gal-meta"><span>01 · Climbing Baby</span><span class="gal-bar">11 Photos</span></span>
+          <span class="gal-frame">
+            <img src="images/gallery/climbing-baby/021 Az Ipp Jd 040811.JPG" alt="Atharva climbing a rope net as a kid"
+              loading="lazy">
+            <span class="gal-overlay"><span class="gal-open">Open all 11 photos</span><span class="gal-arrow"
+                aria-hidden="true">&#8599;</span></span>
+          </span>
+        </button>
+
+        <div class="gal-note" data-speed="10">
+          <p><strong>Hardwork</strong> is not a thing that you do — it is the <strong>way of life</strong> that you
+            <strong>cultivate</strong>, from the earliest climbs to every line of code.</p>
+          <svg class="gal-sig" viewBox="0 0 180 56" fill="none" aria-hidden="true">
+            <path
+              d="M12 44 C26 14, 42 10, 48 38 C52 24, 68 18, 72 34 C82 14, 96 12, 102 36 C110 24, 124 20, 134 32 C146 22, 160 18, 170 24 M18 32 C54 24, 98 22, 152 28"
+              stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <button type="button" class="gal-card gal-slot-2" data-album="cool-baby" data-speed="22">
+          <span class="gal-meta"><span>02 · Cool Baby</span><span class="gal-bar">5 Photos</span></span>
+          <span class="gal-frame">
+            <img src="images/gallery/cool-baby/IMG_9753.JPG"
+              alt="Young Atharva standing in mountain sand wearing a shearling collar jacket" loading="lazy">
+            <span class="gal-overlay"><span class="gal-open">Open all 5 photos</span><span class="gal-arrow"
+                aria-hidden="true">&#8599;</span></span>
+          </span>
+        </button>
+
+        <button type="button" class="gal-card gal-slot-3" data-album="parents" data-speed="-14">
+          <span class="gal-meta"><span>03 · Parents</span><span class="gal-bar">7 Photos</span></span>
+          <span class="gal-frame">
+            <img src="images/gallery/parents/IMG_9385.JPG" alt="Atharva with his dad throwing rock-on signs"
+              loading="lazy">
+            <span class="gal-overlay"><span class="gal-open">Open all 7 photos</span><span class="gal-arrow"
+                aria-hidden="true">&#8599;</span></span>
+          </span>
+        </button>
+
+        <button type="button" class="gal-card gal-slot-4" data-album="skater-baby" data-speed="16">
+          <span class="gal-meta"><span>04 · Skater Baby</span><span class="gal-bar">4 Photos</span></span>
+          <span class="gal-frame">
+            <img src="images/gallery/skater-baby/Skt IP HR131210_032.JPG"
+              alt="Young Atharva roller skating with helmet and knee pads" loading="lazy">
+            <span class="gal-overlay"><span class="gal-open">Open all 4 photos</span><span class="gal-arrow"
+                aria-hidden="true">&#8599;</span></span>
+          </span>
+        </button>
+
+        <button type="button" class="gal-card gal-slot-5" data-album="cosplay-baby" data-speed="-20">
+          <span class="gal-meta"><span>05 · Cosplay Baby</span><span class="gal-bar">5 Photos</span></span>
+          <span class="gal-frame">
+            <img src="images/gallery/cosplay-baby/680 RMP IPP DN 121011.JPG"
+              alt="Young Atharva on stage in traditional embroidered outfit" loading="lazy">
+            <span class="gal-overlay"><span class="gal-open">Open all 5 photos</span><span class="gal-arrow"
+                aria-hidden="true">&#8599;</span></span>
+          </span>
+        </button>
+
+        <button type="button" class="gal-card gal-slot-6" data-album="gamer-baby" data-speed="18">
+          <span class="gal-meta"><span>06 · Gamer Baby</span><span class="gal-bar">6 Photos</span></span>
+          <span class="gal-frame">
+            <img src="images/gallery/gamer-baby/Carrm IP Sam 200111_167.JPG"
+              alt="Young Atharva focused on a game of carrom" loading="lazy">
+            <span class="gal-overlay"><span class="gal-open">Open all 6 photos</span><span class="gal-arrow"
+                aria-hidden="true">&#8599;</span></span>
+          </span>
+        </button>
+
+        <button type="button" class="gal-card gal-slot-7" data-album="crazy-photo-baby" data-speed="-16">
+          <span class="gal-meta"><span>07 · Crazy Photo</span><span class="gal-bar">3 Photos</span></span>
+          <span class="gal-frame">
+            <img src="images/gallery/crazy-photo-baby/Anndp IP PR 040211_082.JPG"
+              alt="Young Atharva lined up with classmates in denim school jackets" loading="lazy">
+            <span class="gal-overlay"><span class="gal-open">Open all 3 photos</span><span class="gal-arrow"
+                aria-hidden="true">&#8599;</span></span>
+          </span>
+        </button>
+
+        <button type="button" class="gal-card gal-slot-8" data-album="shaitan-baby" data-speed="20">
+          <span class="gal-meta"><span>08 · Shaitan Baby</span><span class="gal-bar">5 Photos</span></span>
+          <span class="gal-frame">
+            <img src="images/gallery/shaitan-baby/085 DNC IPP PS 150911.JPG"
+              alt="Young Atharva dancing with arms raised" loading="lazy">
+            <span class="gal-overlay"><span class="gal-open">Open all 5 photos</span><span class="gal-arrow"
+                aria-hidden="true">&#8599;</span></span>
+          </span>
+        </button>
+
+        <button type="button" class="gal-card gal-slot-9" data-album="shaitan-baby-2" data-speed="-12">
+          <span class="gal-meta"><span>09 · Shaitan Pt. 2</span><span class="gal-bar">3 Photos</span></span>
+          <span class="gal-frame">
+            <img src="images/gallery/shaitan-baby-2/114 DNC IPP PRT 070911.JPG"
+              alt="Young Atharva dancing with tricolor wrist pompoms" loading="lazy">
+            <span class="gal-overlay"><span class="gal-open">Open all 3 photos</span><span class="gal-arrow"
+                aria-hidden="true">&#8599;</span></span>
+          </span>
+        </button>
+
+
+      </div>
+
+      <div class="gal-fan-wrap">
+        <div class="gal-fan" id="gal-fan" aria-label="Featured recent moments">
+          <button type="button" class="gal-fcard" data-fan-idx="0" style="--rot:-11deg;--ty:30px;--sc:.86;--z:1" aria-label="Open recent moment 1 of 5">
+            <img src="images/social/fan-1.jpg" alt="Atharva street-style shadow shot in denim cargo pants and slides" loading="lazy">
+          </button>
+          <button type="button" class="gal-fcard" data-fan-idx="1" style="--rot:-5.5deg;--ty:13px;--sc:.93;--z:2" aria-label="Open recent moment 2 of 5">
+            <img src="images/social/fan-2.jpg" alt="Blue acoustic guitar and Superman cap on patterned bedsheet" loading="lazy">
+          </button>
+          <button type="button" class="gal-fcard" data-fan-idx="2" style="--rot:0deg;--ty:0px;--sc:1;--z:3" aria-label="Open recent moment 3 of 5">
+            <img src="images/social/fan-3.webp" alt="Atharva wearing glowing LED shutter glasses and white headphones at night" loading="lazy">
+          </button>
+          <button type="button" class="gal-fcard" data-fan-idx="3" style="--rot:5.5deg;--ty:13px;--sc:.93;--z:2" aria-label="Open recent moment 4 of 5">
+            <img src="images/social/fan-4.webp" alt="Golden-hour mirror selfie portrait of Atharva in glasses" loading="lazy">
+          </button>
+          <button type="button" class="gal-fcard" data-fan-idx="4" style="--rot:11deg;--ty:30px;--sc:.86;--z:1" aria-label="Open recent moment 5 of 5">
+            <img src="images/social/fan-5.webp" alt="Atharva in a navy track jacket with white headphones on a field at night" loading="lazy">
+          </button>
+        </div>
+        <p class="gal-fan-caption">Follow Atharva on social media</p>
+        <div class="gal-fan-socials">
+          <a href="https://www.instagram.com/just.atharva._/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.linkedin.com/in/atharva-bindal-6a8579378/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/AtharvaBindal" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="projects" aria-labelledby="pj">
     <div class="stripes" role="img" aria-label="#AtharvaBindal #2007 #coder #lazy">
       <div class="stripe">
@@ -1449,6 +2598,11 @@
       }
       about.addEventListener('click', function (e) { e.preventDefault(); scrollTo({ top: track.offsetTop + (track.offsetHeight - innerHeight) * 3.2 / 5.4, behavior: 'smooth' }) });
       home.addEventListener('click', function (e) { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }) });
+      var galleryNav = document.querySelector('a[href="#gallery"]');
+      if (galleryNav) galleryNav.addEventListener('click', function (e) {
+        var gSec = document.getElementById('gallery');
+        if (gSec) { e.preventDefault(); gSec.scrollIntoView({ behavior: 'smooth' }); }
+      });
       addEventListener('scroll', update, { passive: true }); addEventListener('resize', update); addEventListener('load', update); if (document.fonts) document.fonts.ready.then(update); update();
     })();
   </script>
@@ -1722,6 +2876,549 @@
         }
         requestAnimationFrame(draw);
       })();
+    })();
+  </script>
+  <audio id="bg-music" src="audio/Midnight_Marble.mp3" autoplay loop preload="auto"></audio>
+  <div class="mpill" id="mpill" role="region" aria-label="Background music player">
+    <button type="button" class="mpill-btn" id="mpill-toggle" aria-label="Play Midnight Marble" aria-pressed="false">
+      <svg class="mpill-ico mpill-ico-play" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M8 5.5v13l11-6.5z" fill="currentColor" />
+      </svg>
+      <svg class="mpill-ico mpill-ico-pause" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z" fill="currentColor" />
+      </svg>
+    </button>
+    <div class="mpill-meta">
+      <div class="mpill-title">Midnight Marble</div>
+      <div class="mpill-sub" id="mpill-sub">Playing</div>
+    </div>
+    <span class="mpill-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+  </div>
+  <script>
+    (function () {
+      var audio = document.getElementById('bg-music');
+      var pill = document.getElementById('mpill');
+      var btn = document.getElementById('mpill-toggle');
+      var sub = document.getElementById('mpill-sub');
+      var heroFoot = document.querySelector('.hero footer');
+      var siteFoot = document.querySelector('.sitefoot');
+      if (!audio || !pill || !btn) return;
+
+      var userPaused = false;
+      var needsTap = false;
+      var started = false;
+      var unlockEvents = ['pointerdown', 'mousedown', 'touchstart', 'click', 'keydown'];
+
+      audio.volume = 0.65;
+
+      try {
+        if (sessionStorage.getItem('mm_nav') === '1') {
+          sessionStorage.removeItem('mm_nav');
+          userPaused = sessionStorage.getItem('mm_paused') === '1';
+          var savedTime = parseFloat(sessionStorage.getItem('mm_time') || '0');
+          if (!isNaN(savedTime) && savedTime > 0) {
+            var setTime = function () {
+              try {
+                if (audio.duration && savedTime < audio.duration) audio.currentTime = savedTime;
+              } catch (err) { }
+            };
+            if (audio.readyState >= 1) setTime();
+            else audio.addEventListener('loadedmetadata', setTime, { once: true });
+          }
+        }
+      } catch (err) { }
+
+      function saveNavState() {
+        try {
+          sessionStorage.setItem('mm_nav', '1');
+          sessionStorage.setItem('mm_time', String(audio.currentTime || 0));
+          sessionStorage.setItem('mm_paused', userPaused ? '1' : '0');
+        } catch (err) { }
+      }
+
+      document.querySelectorAll('a[href$="contact.html"], a[href$="index.html"]').forEach(function (link) {
+        link.addEventListener('click', saveNavState);
+      });
+
+      function syncUI() {
+        var playing = !audio.paused && !audio.ended;
+        pill.classList.toggle('is-playing', playing);
+        pill.classList.toggle('needs-tap', !playing && needsTap && !userPaused);
+        btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+        btn.setAttribute('aria-label', playing ? 'Pause Midnight Marble' : 'Play Midnight Marble');
+        if (playing) sub.textContent = 'Playing';
+        else if (userPaused) sub.textContent = 'Paused';
+        else if (needsTap) sub.textContent = 'Click anywhere to play';
+        else sub.textContent = 'Ready';
+      }
+
+      function cleanupUnlock() {
+        unlockEvents.forEach(function (evt) {
+          window.removeEventListener(evt, onUnlockGesture, true);
+        });
+      }
+
+      function tryPlay() {
+        if (userPaused) { syncUI(); return; }
+        var promise = audio.play();
+        if (promise && typeof promise.then === 'function') {
+          promise.then(function () {
+            started = true;
+            needsTap = false;
+            cleanupUnlock();
+            syncUI();
+          }).catch(function () {
+            needsTap = true;
+            syncUI();
+          });
+        } else {
+          started = !audio.paused;
+          needsTap = audio.paused;
+          if (started) cleanupUnlock();
+          syncUI();
+        }
+      }
+
+      function onUnlockGesture(e) {
+        if (userPaused || started || !audio.paused) return;
+        if (e.target && pill.contains(e.target)) return;
+        tryPlay();
+      }
+
+      unlockEvents.forEach(function (evt) {
+        window.addEventListener(evt, onUnlockGesture, { capture: true, passive: true });
+      });
+
+      btn.addEventListener('click', function () {
+        if (audio.paused) {
+          userPaused = false;
+          needsTap = false;
+          tryPlay();
+        } else {
+          userPaused = true;
+          audio.pause();
+          syncUI();
+        }
+      });
+
+      audio.addEventListener('play', function () { started = true; needsTap = false; cleanupUnlock(); syncUI(); });
+      audio.addEventListener('pause', syncUI);
+      audio.addEventListener('canplay', function () { if (!started && !userPaused && audio.paused) tryPlay(); });
+
+      function sitPill() {
+        var b = 18;
+        if (heroFoot) {
+          var cs = getComputedStyle(heroFoot);
+          if (cs.visibility !== 'hidden' && parseFloat(cs.opacity) > 0.15) {
+            var hr = heroFoot.getBoundingClientRect();
+            if (hr.top < innerHeight && hr.bottom > 0) {
+              b = Math.max(b, Math.round(innerHeight - hr.top + 10));
+            }
+          }
+        }
+        if (siteFoot) {
+          var sr = siteFoot.getBoundingClientRect();
+          if (sr.top < innerHeight) {
+            b = Math.max(b, Math.round(innerHeight - sr.top + 16));
+          }
+        }
+        pill.style.bottom = 'max(' + b + 'px, env(safe-area-inset-bottom, 0px))';
+      }
+
+      addEventListener('scroll', sitPill, { passive: true });
+      addEventListener('resize', sitPill);
+      addEventListener('load', sitPill);
+      sitPill();
+      syncUI();
+      tryPlay();
+    })();
+  </script>
+  <div class="gal-modal" id="gal-modal" role="dialog" aria-modal="true" aria-labelledby="gal-mtitle" aria-hidden="true">
+    <div class="gal-mhead">
+      <div class="gal-mtitle-wrap">
+        <span class="gal-mbadge" id="gal-mbadge">Album</span>
+        <h3 class="gal-mtitle" id="gal-mtitle">Chapter</h3>
+        <span class="gal-mcount" id="gal-mcount"></span>
+      </div>
+      <div class="gal-mactions">
+        <button type="button" class="gal-mbtn" id="gal-view-all" hidden>All Photos</button>
+        <button type="button" class="gal-mbtn is-close" id="gal-mclose" aria-label="Close album">&times;</button>
+      </div>
+    </div>
+    <div class="gal-mbody" id="gal-mbody">
+      <div class="gal-mgrid" id="gal-mgrid"></div>
+      <div class="gal-mfocus" id="gal-mfocus">
+        <div class="gal-mstage" id="gal-mstage"></div>
+        <div class="gal-mnav">
+          <button type="button" class="gal-mbtn" id="gal-prev">&larr; Prev</button>
+          <span class="gal-mcount" id="gal-fcount"></span>
+          <button type="button" class="gal-mbtn" id="gal-next">Next &rarr;</button>
+        </div>
+      </div>
+    </div>
+    <div class="gal-mfoot">
+      <button type="button" class="gal-mbtn" id="gal-album-prev">&larr; Prev Chapter</button>
+      <button type="button" class="gal-mbtn" id="gal-album-next">Next Chapter &rarr;</button>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var ALBUMS = [
+        {
+          id: 'climbing-baby',
+          code: '01 // Climbing Baby',
+          title: 'Climbing Baby',
+          items: [
+            'images/gallery/climbing-baby/021 Az Ipp Jd 040811.JPG',
+            'images/gallery/climbing-baby/022 Az Ipp Jd 040811.JPG',
+            'images/gallery/climbing-baby/024 Az Ipp Jd 040811.JPG',
+            'images/gallery/climbing-baby/025 Az Ipp Jd 040811.JPG',
+            'images/gallery/climbing-baby/070 Az Ipp Jd 040811.JPG',
+            'images/gallery/climbing-baby/071 Az Ipp Jd 040811.JPG',
+            'images/gallery/climbing-baby/110 Az Ipp Jd 040811.JPG',
+            'images/gallery/climbing-baby/111 Az Ipp Jd 040811.JPG',
+            'images/gallery/climbing-baby/112 Az Ipp Jd 040811.JPG',
+            'images/gallery/climbing-baby/221 Az Ipp Jd 020811.JPG',
+            'images/gallery/climbing-baby/222 Az Ipp Jd 020811.JPG'
+          ]
+        },
+        {
+          id: 'cool-baby',
+          code: '02 // Cool Baby',
+          title: 'Cool Baby',
+          items: [
+            'images/gallery/cool-baby/IMG_9753.JPG',
+            'images/gallery/cool-baby/IMG_9754.JPG',
+            'images/gallery/cool-baby/IMG_9755.JPG',
+            'images/gallery/cool-baby/IMG_9756.JPG',
+            'images/gallery/cool-baby/IMG_9757.JPG'
+          ]
+        },
+        {
+          id: 'parents',
+          code: '03 // Parents',
+          title: 'Parents',
+          items: [
+            'images/gallery/parents/IMG_9385.JPG',
+            'images/gallery/parents/IMG_6037.JPG',
+            'images/gallery/parents/IMG_9424.JPG',
+            'images/gallery/parents/IMG_6186.JPG',
+            'images/gallery/parents/IMG_6259.JPG',
+            'images/gallery/parents/IMG_6371.JPG',
+            'images/gallery/parents/IMG_6106.JPG'
+          ]
+        },
+        {
+          id: 'skater-baby',
+          code: '04 // Skater Baby',
+          title: 'Skater Baby',
+          items: [
+            'images/gallery/skater-baby/Skt IP HR131210_032.JPG',
+            'images/gallery/skater-baby/Skt IP HR131210_033.JPG',
+            'images/gallery/skater-baby/Skt IP HR131210_034.JPG',
+            'images/gallery/skater-baby/Skt IP HR131210_035.JPG'
+          ]
+        },
+        {
+          id: 'cosplay-baby',
+          code: '05 // Cosplay Baby',
+          title: 'Cosplay Baby',
+          items: [
+            'images/gallery/cosplay-baby/680 RMP IPP DN 121011.JPG',
+            'images/gallery/cosplay-baby/681 RMP IPP DN 121011.JPG',
+            'images/gallery/cosplay-baby/682 RMP IPP DN 121011.JPG',
+            'images/gallery/cosplay-baby/683 RMP IPP DN 121011.JPG',
+            'images/gallery/cosplay-baby/684 RMP IPP DN 121011.JPG'
+          ]
+        },
+        {
+          id: 'gamer-baby',
+          code: '06 // Gamer Baby',
+          title: 'Gamer Baby',
+          items: [
+            'images/gallery/gamer-baby/Carrm IP Sam 200111_167.JPG',
+            'images/gallery/gamer-baby/Carrm IP Sam 200111_164.JPG',
+            'images/gallery/gamer-baby/Carrm IP Sam 200111_165.JPG',
+            'images/gallery/gamer-baby/Carrm IP Sam 200111_166.JPG',
+            'images/gallery/gamer-baby/Carrm IP Sam 200111_168.JPG',
+            'images/gallery/gamer-baby/Carrm IP Sam 200111_169.JPG'
+          ]
+        },
+        {
+          id: 'crazy-photo-baby',
+          code: '07 // Crazy Photo',
+          title: 'Crazy Photo Baby',
+          items: [
+            'images/gallery/crazy-photo-baby/Anndp IP PR 040211_082.JPG',
+            'images/gallery/crazy-photo-baby/3360 AD 090211 morng HR.JPG',
+            'images/gallery/crazy-photo-baby/8219 AD 090211 morng PRT.JPG'
+          ]
+        },
+        {
+          id: 'shaitan-baby',
+          code: '08 // Shaitan Baby',
+          title: 'Shaitan Baby',
+          items: [
+            'images/gallery/shaitan-baby/085 DNC IPP PS 150911.JPG',
+            'images/gallery/shaitan-baby/089 DNC IPP PS 150911.JPG',
+            'images/gallery/shaitan-baby/090 DNC IPP PS 150911.JPG',
+            'images/gallery/shaitan-baby/091 DNC IPP PS 150911.JPG',
+            'images/gallery/shaitan-baby/093 DNC IPP PS 150911.JPG'
+          ]
+        },
+        {
+          id: 'shaitan-baby-2',
+          code: '09 // Shaitan Pt. 2',
+          title: 'Shaitan Baby Pt. 2',
+          items: [
+            'images/gallery/shaitan-baby-2/114 DNC IPP PRT 070911.JPG',
+            'images/gallery/shaitan-baby-2/124 DNC IPP PRT 070911.JPG',
+            'images/gallery/shaitan-baby-2/128 DNC IPP PRT 070911.JPG'
+          ]
+        },
+        {
+          id: 'recent-moments',
+          code: '10 // Recent Moments',
+          title: 'Recent Moments',
+          items: [
+            'images/social/fan-1.jpg',
+            'images/social/fan-2.jpg',
+            'images/social/fan-3.webp',
+            'images/social/fan-4.webp',
+            'images/social/fan-5.webp'
+          ]
+        }
+      ];
+
+      var galSec = document.getElementById('gallery');
+      var quote = document.getElementById('gal-quote-heading');
+      var stage = document.getElementById('gal-stage');
+      var modal = document.getElementById('gal-modal');
+      var mBadge = document.getElementById('gal-mbadge');
+      var mTitle = document.getElementById('gal-mtitle');
+      var mCount = document.getElementById('gal-mcount');
+      var mGrid = document.getElementById('gal-mgrid');
+      var mFocus = document.getElementById('gal-mfocus');
+      var mStage = document.getElementById('gal-mstage');
+      var mBody = document.getElementById('gal-mbody');
+      var fCount = document.getElementById('gal-fcount');
+      var viewAllBtn = document.getElementById('gal-view-all');
+      var closeBtn = document.getElementById('gal-mclose');
+      var prevBtn = document.getElementById('gal-prev');
+      var nextBtn = document.getElementById('gal-next');
+      var albPrevBtn = document.getElementById('gal-album-prev');
+      var albNextBtn = document.getElementById('gal-album-next');
+      if (!galSec || !modal) return;
+
+      /* Quote purple block-wipe reveal on scroll */
+      if (quote) {
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (ent) {
+              if (ent.isIntersecting) {
+                quote.classList.add('is-in');
+                io.disconnect();
+              }
+            });
+          }, { threshold: 0.25 });
+          io.observe(quote);
+        } else {
+          quote.classList.add('is-in');
+        }
+      }
+
+      /* Subtle vertical scroll parallax on desktop */
+      var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var parallaxNodes = stage ? Array.prototype.slice.call(stage.querySelectorAll('[data-speed]')) : [];
+      var rafPending = false;
+      function updateParallax() {
+        rafPending = false;
+        if (still || innerWidth <= 960) {
+          parallaxNodes.forEach(function (el) { el.style.transform = ''; });
+          return;
+        }
+        var rect = galSec.getBoundingClientRect();
+        if (rect.bottom < -120 || rect.top > innerHeight + 120) return;
+        parallaxNodes.forEach(function (el) {
+          var er = el.getBoundingClientRect();
+          var center = (er.top + er.height * 0.5) / innerHeight - 0.5;
+          var speed = parseFloat(el.dataset.speed || '0');
+          el.style.transform = 'translate3d(0,' + (center * speed).toFixed(1) + 'px,0)';
+        });
+      }
+      if (!still) {
+        addEventListener('scroll', function () {
+          if (!rafPending) { rafPending = true; requestAnimationFrame(updateParallax); }
+        }, { passive: true });
+        addEventListener('resize', updateParallax);
+        updateParallax();
+      }
+
+      var curAlbumIdx = 0;
+      var curPhotoIdx = 0;
+      var lastTrigger = null;
+
+      function showGrid() {
+        var alb = ALBUMS[curAlbumIdx];
+        mFocus.classList.remove('active');
+        mGrid.classList.remove('hidden');
+        mStage.innerHTML = '';
+        viewAllBtn.hidden = true;
+        mCount.textContent = alb.items.length + ' photos — click any photo to zoom';
+        mBody.scrollTop = 0;
+      }
+
+      function showFocus(idx) {
+        var alb = ALBUMS[curAlbumIdx];
+        if (alb.video) {
+          mGrid.classList.add('hidden');
+          mFocus.classList.add('active');
+          viewAllBtn.hidden = true;
+          prevBtn.hidden = true;
+          nextBtn.hidden = true;
+          fCount.textContent = 'Looping clip';
+          mCount.textContent = 'Animated Sticker';
+          mStage.innerHTML = '';
+          var vid = document.createElement('video');
+          vid.src = alb.video;
+          vid.controls = true;
+          vid.autoplay = true;
+          vid.loop = true;
+          vid.muted = true;
+          vid.playsInline = true;
+          mStage.appendChild(vid);
+          return;
+        }
+        curPhotoIdx = (idx + alb.items.length) % alb.items.length;
+        mGrid.classList.add('hidden');
+        mFocus.classList.add('active');
+        viewAllBtn.hidden = false;
+        prevBtn.hidden = false;
+        nextBtn.hidden = false;
+        fCount.textContent = (curPhotoIdx + 1) + ' / ' + alb.items.length;
+        mCount.textContent = 'Photo ' + (curPhotoIdx + 1) + ' of ' + alb.items.length;
+        mStage.innerHTML = '';
+        var im = document.createElement('img');
+        im.src = alb.items[curPhotoIdx];
+        im.alt = alb.title + ' photo ' + (curPhotoIdx + 1);
+        mStage.appendChild(im);
+      }
+
+      function renderAlbum(idx) {
+        curAlbumIdx = (idx + ALBUMS.length) % ALBUMS.length;
+        var alb = ALBUMS[curAlbumIdx];
+        mBadge.textContent = alb.code;
+        mTitle.textContent = alb.title;
+        mGrid.innerHTML = '';
+
+        if (alb.video) {
+          showFocus(0);
+          return;
+        }
+
+        alb.items.forEach(function (src, i) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'gal-mitem';
+          b.setAttribute('aria-label', 'View ' + alb.title + ' photo ' + (i + 1));
+          var img = document.createElement('img');
+          img.src = src;
+          img.alt = alb.title + ' photo ' + (i + 1);
+          img.loading = 'lazy';
+          var tag = document.createElement('span');
+          tag.textContent = (i + 1) + ' / ' + alb.items.length;
+          b.appendChild(img);
+          b.appendChild(tag);
+          b.addEventListener('click', function () { showFocus(i); });
+          mGrid.appendChild(b);
+        });
+        showGrid();
+      }
+
+      function openAlbum(albumId, trigger) {
+        var idx = ALBUMS.findIndex(function (a) { return a.id === albumId; });
+        if (idx < 0) return;
+        lastTrigger = trigger || null;
+        renderAlbum(idx);
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.documentElement.style.overflow = 'hidden';
+        closeBtn.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        mStage.innerHTML = '';
+        document.documentElement.style.overflow = '';
+        if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+      }
+
+      if (stage) {
+        stage.querySelectorAll('.gal-card[data-album]').forEach(function (card) {
+          card.addEventListener('click', function () {
+            openAlbum(card.dataset.album, card);
+          });
+        });
+      }
+
+      /* Fanned social card stack interaction */
+      var fan = document.getElementById('gal-fan');
+      if (fan) {
+        var fcards = Array.prototype.slice.call(fan.querySelectorAll('.gal-fcard'));
+        function setFanActive(activeIdx) {
+          var spread = innerWidth <= 640 ? 14 : 26;
+          fcards.forEach(function (fc, i) {
+            if (activeIdx < 0) {
+              fc.classList.remove('is-active');
+              fc.style.setProperty('--push', '0px');
+            } else if (i === activeIdx) {
+              fc.classList.add('is-active');
+              fc.style.setProperty('--push', '0px');
+            } else {
+              fc.classList.remove('is-active');
+              fc.style.setProperty('--push', (i < activeIdx ? -spread : spread) + 'px');
+            }
+          });
+        }
+        fcards.forEach(function (fc, i) {
+          fc.addEventListener('pointerenter', function (e) {
+            if (e.pointerType !== 'touch') setFanActive(i);
+          });
+          fc.addEventListener('focus', function () { setFanActive(i); });
+          fc.addEventListener('click', function () {
+            var rIdx = ALBUMS.findIndex(function (a) { return a.id === 'recent-moments'; });
+            if (rIdx < 0) return;
+            lastTrigger = fc;
+            renderAlbum(rIdx);
+            showFocus(i);
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+            document.documentElement.style.overflow = 'hidden';
+            closeBtn.focus();
+          });
+        });
+        fan.addEventListener('pointerleave', function () { setFanActive(-1); });
+        fan.addEventListener('focusout', function (e) {
+          if (!fan.contains(e.relatedTarget)) setFanActive(-1);
+        });
+      }
+
+      viewAllBtn.addEventListener('click', showGrid);
+      closeBtn.addEventListener('click', closeModal);
+      prevBtn.addEventListener('click', function () { showFocus(curPhotoIdx - 1); });
+      nextBtn.addEventListener('click', function () { showFocus(curPhotoIdx + 1); });
+      albPrevBtn.addEventListener('click', function () { renderAlbum(curAlbumIdx - 1); });
+      albNextBtn.addEventListener('click', function () { renderAlbum(curAlbumIdx + 1); });
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal || e.target === mBody) closeModal();
+      });
+      addEventListener('keydown', function (e) {
+        if (!modal.classList.contains('open')) return;
+        if (e.key === 'Escape') { e.preventDefault(); closeModal(); }
+        else if (e.key === 'ArrowLeft' && mFocus.classList.contains('active') && !ALBUMS[curAlbumIdx].video) showFocus(curPhotoIdx - 1);
+        else if (e.key === 'ArrowRight' && mFocus.classList.contains('active') && !ALBUMS[curAlbumIdx].video) showFocus(curPhotoIdx + 1);
+      });
     })();
   </script>
 </body>

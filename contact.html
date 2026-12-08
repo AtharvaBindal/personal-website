@@ -107,6 +107,28 @@ footer.sitefoot{padding:20px 5vw !important;gap:6px}
 .cw-btn img{display:block;width:100%;transform-origin:50% 100%;transition:transform .3s}
 .cw.wait .cw-btn img{transform:scale(1.15);transition:transform 3s linear}
 @media(max-width:640px){.cw-btn{width:104px}footer.sitefoot{padding-bottom:20px !important}}
+.mpill{position:fixed;left:max(18px,env(safe-area-inset-left,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:18;display:inline-flex;align-items:center;gap:10px;max-width:calc(100vw - 36px);padding:6px 14px 6px 7px;border-radius:999px;background:rgba(10,14,24,.74);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(127,176,255,.36);box-shadow:0 8px 26px rgba(0,0,0,.48);color:#fff;font-family:Archivo,"Helvetica Neue",Arial,sans-serif;user-select:none;transition:border-color .25s ease,transform .25s ease}
+.mpill:hover{border-color:rgba(127,176,255,.7)}
+.mpill-btn{width:32px;height:32px;flex:none;border:0;border-radius:50%;background:#0a5cff;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;position:relative;transition:transform .2s ease,background-color .2s ease}
+.mpill-btn:hover{transform:scale(1.06)}
+.mpill-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.mpill.needs-tap .mpill-btn::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(127,176,255,.75);animation:mpill-pulse 1.6s ease-out infinite}
+.mpill-ico{width:15px;height:15px;display:block}
+.mpill-ico-pause{display:none}
+.mpill.is-playing .mpill-ico-play{display:none}
+.mpill.is-playing .mpill-ico-pause{display:block}
+.mpill-meta{display:flex;flex-direction:column;min-width:0;line-height:1.15}
+.mpill-title{font-size:12px;font-weight:700;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mpill-sub{font-size:10px;color:#a8a8a8;margin-top:2px;white-space:nowrap}
+.mpill-bars{display:inline-flex;align-items:flex-end;gap:2px;height:13px;margin-left:2px}
+.mpill-bars i{display:block;width:2.5px;height:4px;border-radius:2px;background:#7fb0ff;opacity:.55}
+.mpill.is-playing .mpill-bars i{opacity:1;animation:mpill-eq .85s ease-in-out infinite alternate}
+.mpill.is-playing .mpill-bars i:nth-child(2){animation-delay:.22s}
+.mpill.is-playing .mpill-bars i:nth-child(3){animation-delay:.44s}
+@keyframes mpill-eq{0%{height:3px}100%{height:13px}}
+@keyframes mpill-pulse{0%{transform:scale(.95);opacity:.9}100%{transform:scale(1.38);opacity:0}}
+@media(max-width:640px){.mpill{left:max(12px,env(safe-area-inset-left,0px));padding:5px 11px 5px 6px;gap:8px}.mpill-btn{width:28px;height:28px}.mpill-title{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.mpill.needs-tap .mpill-btn::after,.mpill.is-playing .mpill-bars i{animation:none}}
 </style></head><body>
 <div class="top"><a href="index.html">&larr; Back to home</a></div>
 <main><h1><span>Atharva</span><span>Bindal</span></h1><h2>Contact me</h2><p>Hover over or tap the picture at the bottom right for three seconds.</p></main>
@@ -151,6 +173,75 @@ document.addEventListener('pointerdown',function(e){if(!box.contains(e.target))r
 var box=document.querySelector('.cw'),foot=document.querySelector('.sitefoot');
 function sit(){box.style.bottom=Math.max(0,innerHeight-foot.getBoundingClientRect().top)+'px'}
 addEventListener('scroll',sit,{passive:true});addEventListener('resize',sit);addEventListener('load',sit);sit();
+})();
+</script>
+<audio id="bg-music" src="audio/Midnight_Marble.mp3" autoplay loop preload="auto"></audio>
+<div class="mpill" id="mpill" role="region" aria-label="Background music player">
+  <button type="button" class="mpill-btn" id="mpill-toggle" aria-label="Play Midnight Marble" aria-pressed="false">
+    <svg class="mpill-ico mpill-ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+    <svg class="mpill-ico mpill-ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z" fill="currentColor"/></svg>
+  </button>
+  <div class="mpill-meta">
+    <div class="mpill-title">Midnight Marble</div>
+    <div class="mpill-sub" id="mpill-sub">Playing</div>
+  </div>
+  <span class="mpill-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+</div>
+<script>
+(function(){
+  var audio=document.getElementById('bg-music'),pill=document.getElementById('mpill'),btn=document.getElementById('mpill-toggle'),sub=document.getElementById('mpill-sub'),siteFoot=document.querySelector('.sitefoot');
+  if(!audio||!pill||!btn)return;
+  var userPaused=false,needsTap=false,started=false,unlockEvents=['pointerdown','mousedown','touchstart','click','keydown'];
+  audio.volume=0.65;
+  try{
+    if(sessionStorage.getItem('mm_nav')==='1'){
+      sessionStorage.removeItem('mm_nav');
+      userPaused=sessionStorage.getItem('mm_paused')==='1';
+      var savedTime=parseFloat(sessionStorage.getItem('mm_time')||'0');
+      if(!isNaN(savedTime)&&savedTime>0){
+        var setTime=function(){try{if(audio.duration&&savedTime<audio.duration)audio.currentTime=savedTime}catch(err){}};
+        if(audio.readyState>=1)setTime();else audio.addEventListener('loadedmetadata',setTime,{once:true});
+      }
+    }
+  }catch(err){}
+  function saveNavState(){
+    try{sessionStorage.setItem('mm_nav','1');sessionStorage.setItem('mm_time',String(audio.currentTime||0));sessionStorage.setItem('mm_paused',userPaused?'1':'0')}catch(err){}
+  }
+  document.querySelectorAll('a[href$="contact.html"], a[href$="index.html"]').forEach(function(link){link.addEventListener('click',saveNavState)});
+  function syncUI(){
+    var playing=!audio.paused&&!audio.ended;
+    pill.classList.toggle('is-playing',playing);
+    pill.classList.toggle('needs-tap',!playing&&needsTap&&!userPaused);
+    btn.setAttribute('aria-pressed',playing?'true':'false');
+    btn.setAttribute('aria-label',playing?'Pause Midnight Marble':'Play Midnight Marble');
+    if(playing)sub.textContent='Playing';
+    else if(userPaused)sub.textContent='Paused';
+    else if(needsTap)sub.textContent='Click anywhere to play';
+    else sub.textContent='Ready';
+  }
+  function cleanupUnlock(){unlockEvents.forEach(function(evt){window.removeEventListener(evt,onUnlockGesture,true)})}
+  function tryPlay(){
+    if(userPaused){syncUI();return}
+    var promise=audio.play();
+    if(promise&&typeof promise.then==='function'){
+      promise.then(function(){started=true;needsTap=false;cleanupUnlock();syncUI()}).catch(function(){needsTap=true;syncUI()});
+    }else{started=!audio.paused;needsTap=audio.paused;if(started)cleanupUnlock();syncUI()}
+  }
+  function onUnlockGesture(e){if(userPaused||started||!audio.paused)return;if(e.target&&pill.contains(e.target))return;tryPlay()}
+  unlockEvents.forEach(function(evt){window.addEventListener(evt,onUnlockGesture,{capture:true,passive:true})});
+  btn.addEventListener('click',function(){
+    if(audio.paused){userPaused=false;needsTap=false;tryPlay()}
+    else{userPaused=true;audio.pause();syncUI()}
+  });
+  audio.addEventListener('play',function(){started=true;needsTap=false;cleanupUnlock();syncUI()});
+  audio.addEventListener('pause',syncUI);
+  audio.addEventListener('canplay',function(){if(!started&&!userPaused&&audio.paused)tryPlay()});
+  function sitPill(){
+    var b=18;
+    if(siteFoot){var sr=siteFoot.getBoundingClientRect();if(sr.top<innerHeight)b=Math.max(b,Math.round(innerHeight-sr.top+16))}
+    pill.style.bottom='max('+b+'px, env(safe-area-inset-bottom, 0px))';
+  }
+  addEventListener('scroll',sitPill,{passive:true});addEventListener('resize',sitPill);addEventListener('load',sitPill);sitPill();syncUI();tryPlay();
 })();
 </script>
 </body></html>
