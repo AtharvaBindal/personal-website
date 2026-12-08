@@ -2044,9 +2044,37 @@
       }
     }
 
-    /* Fanned Social Photo Stack */
-    .gal-fan-wrap {
+    /* Fanned Social Photo Stack + Black & Green Reactive Wave */
+    .gal-fan-band {
+      position: relative;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
       margin-top: clamp(72px, 10vw, 132px);
+      padding: clamp(72px, 9vw, 128px) 3vw clamp(84px, 10vw, 136px);
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 72% 48% at 50% 50%, rgba(16, 185, 129, .14), transparent 72%),
+        linear-gradient(180deg, #09060f 0%, #030704 16%, #020403 84%, #111 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center
+    }
+
+    #fanwave {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      mix-blend-mode: screen
+    }
+
+    .gal-fan-wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -2057,23 +2085,23 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 34px 16px 46px;
+      padding: 54px 16px 76px;
       max-width: 100%
     }
 
     .gal-fcard {
       position: relative;
       flex: none;
-      width: clamp(140px, 16.5vw, 224px);
+      width: clamp(230px, 27.5vw, 430px);
       aspect-ratio: 9 / 14;
-      margin: 0 -22px;
+      margin: 0 clamp(-88px, -5.8vw, -40px);
       padding: 0;
-      border-radius: 18px;
+      border-radius: 24px;
       overflow: hidden;
       cursor: pointer;
-      background: #120922;
-      border: 1.5px solid rgba(192, 132, 252, .28);
-      box-shadow: 0 22px 48px rgba(0, 0, 0, .68), 0 0 0 1px rgba(10, 6, 18, .85);
+      background: #040906;
+      border: 1.5px solid rgba(74, 222, 128, .28);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, .78), 0 0 0 1px rgba(4, 12, 7, .9);
       z-index: var(--z, 1);
       transform:
         translate3d(var(--push, 0px), calc(var(--ty, 0px) + var(--lift, 0px)), 0)
@@ -2083,17 +2111,17 @@
     }
 
     .gal-fcard:focus-visible {
-      outline: 2px solid #d8b4fe;
-      outline-offset: 4px
+      outline: 2px solid #86efac;
+      outline-offset: 5px
     }
 
     .gal-fcard.is-active {
-      --lift: -18px;
+      --lift: -28px;
       --boost: 1.07;
       --rmul: .35;
       z-index: 10;
-      border-color: #d8b4fe;
-      box-shadow: 0 28px 64px rgba(168, 85, 247, .38), 0 0 0 1px rgba(216, 180, 254, .65)
+      border-color: #86efac;
+      box-shadow: 0 34px 80px rgba(34, 197, 94, .34), 0 0 36px rgba(74, 222, 128, .24)
     }
 
     .gal-fcard img {
@@ -2110,15 +2138,15 @@
     }
 
     .gal-fan-caption {
-      margin-top: 6px;
-      font-size: clamp(14px, 1.35vw, 17px);
+      margin-top: 10px;
+      font-size: clamp(15px, 1.45vw, 19px);
       font-weight: 500;
       letter-spacing: .01em;
-      color: #e9ddff
+      color: #dcfce7
     }
 
     .gal-fan-socials {
-      margin-top: 16px;
+      margin-top: 18px;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
@@ -2129,36 +2157,41 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 18px;
+      padding: 9px 20px;
       border-radius: 999px;
-      border: 1px solid rgba(192, 132, 252, .34);
-      background: rgba(18, 9, 34, .78);
-      color: #f5f3ff;
+      border: 1px solid rgba(74, 222, 128, .36);
+      background: rgba(5, 14, 9, .82);
+      color: #ecfdf5;
       text-decoration: none;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: .12em;
       text-transform: uppercase;
-      transition: background-color .22s ease, border-color .22s ease, transform .22s ease
+      transition: background-color .22s ease, border-color .22s ease, color .22s ease, transform .22s ease
     }
 
     .gal-fan-socials a:hover,
     .gal-fan-socials a:focus-visible {
-      background: var(--gp);
-      border-color: #d8b4fe;
+      background: #22c55e;
+      border-color: #bbf7d0;
+      color: #031108;
       transform: translateY(-2px);
       outline: none
     }
 
     @media(max-width:640px) {
+      .gal-fan-band {
+        padding: 56px 2vw 64px
+      }
+
       .gal-fan {
-        padding: 22px 6px 34px
+        padding: 32px 4px 52px
       }
 
       .gal-fcard {
-        width: clamp(86px, 23vw, 128px);
-        margin: 0 -15px;
-        border-radius: 13px
+        width: clamp(128px, 34vw, 200px);
+        margin: 0 -8.8vw;
+        border-radius: 16px
       }
     }
 
@@ -2408,22 +2441,25 @@
 
 
       </div>
+    </div>
 
+    <div class="gal-fan-band" id="gal-fan-band">
+      <canvas id="fanwave" aria-hidden="true"></canvas>
       <div class="gal-fan-wrap">
         <div class="gal-fan" id="gal-fan" aria-label="Featured recent moments">
-          <button type="button" class="gal-fcard" data-fan-idx="0" style="--rot:-11deg;--ty:30px;--sc:.86;--z:1" aria-label="Open recent moment 1 of 5">
+          <button type="button" class="gal-fcard" data-fan-idx="0" style="--rot:-11deg;--ty:48px;--sc:.86;--z:1" aria-label="Open recent moment 1 of 5">
             <img src="images/social/fan-1.jpg" alt="Atharva street-style shadow shot in denim cargo pants and slides" loading="lazy">
           </button>
-          <button type="button" class="gal-fcard" data-fan-idx="1" style="--rot:-5.5deg;--ty:13px;--sc:.93;--z:2" aria-label="Open recent moment 2 of 5">
-            <img src="images/social/fan-2.jpg" alt="Blue acoustic guitar and Superman cap on patterned bedsheet" loading="lazy">
-          </button>
-          <button type="button" class="gal-fcard" data-fan-idx="2" style="--rot:0deg;--ty:0px;--sc:1;--z:3" aria-label="Open recent moment 3 of 5">
+          <button type="button" class="gal-fcard" data-fan-idx="1" style="--rot:-5.5deg;--ty:20px;--sc:.93;--z:2" aria-label="Open recent moment 2 of 5">
             <img src="images/social/fan-3.webp" alt="Atharva wearing glowing LED shutter glasses and white headphones at night" loading="lazy">
           </button>
-          <button type="button" class="gal-fcard" data-fan-idx="3" style="--rot:5.5deg;--ty:13px;--sc:.93;--z:2" aria-label="Open recent moment 4 of 5">
+          <button type="button" class="gal-fcard" data-fan-idx="2" style="--rot:0deg;--ty:0px;--sc:1;--z:3" aria-label="Open recent moment 3 of 5">
+            <img src="images/social/fan-2.jpg" alt="Blue acoustic guitar and Superman cap on patterned bedsheet" loading="lazy">
+          </button>
+          <button type="button" class="gal-fcard" data-fan-idx="3" style="--rot:5.5deg;--ty:20px;--sc:.93;--z:2" aria-label="Open recent moment 4 of 5">
             <img src="images/social/fan-4.webp" alt="Golden-hour mirror selfie portrait of Atharva in glasses" loading="lazy">
           </button>
-          <button type="button" class="gal-fcard" data-fan-idx="4" style="--rot:11deg;--ty:30px;--sc:.86;--z:1" aria-label="Open recent moment 5 of 5">
+          <button type="button" class="gal-fcard" data-fan-idx="4" style="--rot:11deg;--ty:48px;--sc:.86;--z:1" aria-label="Open recent moment 5 of 5">
             <img src="images/social/fan-5.webp" alt="Atharva in a navy track jacket with white headphones on a field at night" loading="lazy">
           </button>
         </div>
@@ -3182,8 +3218,8 @@
           title: 'Recent Moments',
           items: [
             'images/social/fan-1.jpg',
-            'images/social/fan-2.jpg',
             'images/social/fan-3.webp',
+            'images/social/fan-2.jpg',
             'images/social/fan-4.webp',
             'images/social/fan-5.webp'
           ]
@@ -3367,7 +3403,7 @@
       if (fan) {
         var fcards = Array.prototype.slice.call(fan.querySelectorAll('.gal-fcard'));
         function setFanActive(activeIdx) {
-          var spread = innerWidth <= 640 ? 14 : 26;
+          var spread = innerWidth <= 640 ? 22 : 46;
           fcards.forEach(function (fc, i) {
             if (activeIdx < 0) {
               fc.classList.remove('is-active');
@@ -3403,6 +3439,101 @@
           if (!fan.contains(e.relatedTarget)) setFanActive(-1);
         });
       }
+
+      /* Black & green cursor-reactive caustic energy wave behind the fan */
+      (function () {
+        var band = document.getElementById('gal-fan-band');
+        var wc = document.getElementById('fanwave');
+        if (!band || !wc) return;
+        var gl = wc.getContext('webgl', { alpha: true, premultipliedAlpha: true });
+        if (!gl) return;
+        function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; }
+        var pr = gl.createProgram();
+        gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
+        gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, [
+          'precision highp float;',
+          'uniform vec2 r, m;',
+          'uniform float t, act;',
+          'void main(){',
+          '  vec2 uv = gl_FragCoord.xy / r;',
+          '  vec2 p = uv * 2.0 - 1.0;',
+          '  vec2 mc = m * 2.0 - 1.0;',
+          '  float dx = p.x - mc.x * 0.28;',
+          '  float ax = abs(dx);',
+          '  float pull = act * exp(-2.8 * dot(p - mc, p - mc));',
+          '  float pinch = 0.08 + 0.06 * sin(t * 0.7) + (mc.y * 0.14 * act);',
+          '  float flare = pow(ax, 1.85) * (0.68 + 0.16 * act * sin(t * 1.1 + ax * 2.0));',
+          '  float w1 = 0.032 * sin(p.x * 4.2 - t * 1.45) + 0.018 * cos(p.x * 7.8 + t * 1.1);',
+          '  float w2 = 0.026 * cos(p.x * 3.6 + t * 1.25) - 0.015 * sin(p.x * 6.5 - t * 0.95);',
+          '  float bend = pull * (mc.y - p.y) * 0.42;',
+          '  float yTop = pinch + flare + w1 + bend;',
+          '  float yBot = -(pinch + flare + w2) + bend;',
+          '  float yCrossA = (p.x - mc.x * 0.22) * (0.38 + 0.12 * sin(t * 0.8)) + 0.025 * sin(p.x * 5.0 - t * 1.6) + bend * 0.6;',
+          '  float yCrossB = -(p.x - mc.x * 0.22) * (0.38 + 0.12 * cos(t * 0.75)) + 0.025 * cos(p.x * 5.0 + t * 1.4) + bend * 0.6;',
+          '  float d1 = abs(p.y - yTop);',
+          '  float d2 = abs(p.y - yBot);',
+          '  float d3 = abs(p.y - yCrossA);',
+          '  float d4 = abs(p.y - yCrossB);',
+          '  float gMain = exp(-d1 * 18.0) + exp(-d2 * 18.0);',
+          '  float gHalo = exp(-d1 * 4.8) + exp(-d2 * 4.8);',
+          '  float gCross = 0.62 * (exp(-d3 * 14.0) + exp(-d4 * 14.0)) + 0.35 * (exp(-d3 * 4.5) + exp(-d4 * 4.5));',
+          '  float core = 0.55 * (exp(-d1 * 52.0) + exp(-d2 * 52.0)) + 0.25 * (exp(-d3 * 44.0) + exp(-d4 * 44.0));',
+          '  float intensity = clamp(gMain * 0.72 + gHalo * 0.28 + gCross * 0.65 + pull * 0.45, 0.0, 2.2);',
+          '  vec3 deep = vec3(0.02, 0.36, 0.14);',
+          '  vec3 neon = vec3(0.16, 0.94, 0.44);',
+          '  vec3 mint = vec3(0.74, 1.0, 0.80);',
+          '  vec3 col = deep * (gHalo * 0.65 + pull * 0.55) + neon * (gMain * 0.85 + gCross * 0.72) + mint * clamp(core, 0.0, 1.1);',
+          '  float edgeV = smoothstep(0.0, 0.18, uv.y) * (1.0 - smoothstep(0.82, 1.0, uv.y));',
+          '  col *= edgeV * (0.85 + 0.25 * pull);',
+          '  float alpha = clamp(intensity * edgeV * 0.85, 0.0, 1.0);',
+          '  gl_FragColor = vec4(col, alpha);',
+          '}'
+        ].join('\n')));
+        gl.linkProgram(pr);
+        if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+        gl.useProgram(pr);
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+        var a = gl.getAttribLocation(pr, 'p');
+        gl.enableVertexAttribArray(a);
+        gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+        var ur = gl.getUniformLocation(pr, 'r');
+        var um = gl.getUniformLocation(pr, 'm');
+        var ut = gl.getUniformLocation(pr, 't');
+        var ua = gl.getUniformLocation(pr, 'act');
+        var tx = 0.5, ty = 0.5, mx = 0.5, my = 0.5, act = 0, tact = 0;
+
+        band.addEventListener('pointermove', function (e) {
+          var b = band.getBoundingClientRect();
+          if (!b.width || !b.height) return;
+          tx = Math.max(0, Math.min(1, (e.clientX - b.left) / b.width));
+          ty = Math.max(0, Math.min(1, 1 - (e.clientY - b.top) / b.height));
+          tact = 1;
+        });
+        band.addEventListener('pointerleave', function () { tact = 0; });
+
+        gl.clearColor(0, 0, 0, 0);
+        (function drawWave(now) {
+          var b = band.getBoundingClientRect();
+          if (b.bottom > -80 && b.top < innerHeight + 80) {
+            var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+            var w = Math.max(1, Math.round(wc.clientWidth * dpr * 0.5));
+            var h = Math.max(1, Math.round(wc.clientHeight * dpr * 0.5));
+            if (wc.width !== w || wc.height !== h) { wc.width = w; wc.height = h; }
+            mx += (tx - mx) * 0.08;
+            my += (ty - my) * 0.08;
+            act += (tact - act) * 0.08;
+            gl.viewport(0, 0, w, h);
+            gl.clear(gl.COLOR_BUFFER_BIT);
+            gl.uniform2f(ur, w, h);
+            gl.uniform2f(um, mx, my);
+            gl.uniform1f(ut, still ? 0 : (now || 0) / 1000);
+            gl.uniform1f(ua, act);
+            gl.drawArrays(gl.TRIANGLES, 0, 3);
+          }
+          requestAnimationFrame(drawWave);
+        })();
+      })();
 
       viewAllBtn.addEventListener('click', showGrid);
       closeBtn.addEventListener('click', closeModal);
