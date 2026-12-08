@@ -828,6 +828,15 @@
       width: 100%;
       max-width: 100%;
       overflow-x: clip;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
     }
 
     @supports not (overflow:clip) {
@@ -1183,10 +1192,7 @@
       width: 100%;
       height: 100%;
       z-index: 0;
-      pointer-events: none;
-      background: #040416;
-      opacity: 0;
-      visibility: hidden
+      pointer-events: none
     }
   </style>
 </head>
@@ -1365,7 +1371,7 @@
       var track = document.querySelector('.track'), info = document.querySelector('.info'), about = document.querySelector('a[href="#about"]'), home = document.querySelector('a[href="#home"]');
       function cl(v) { return Math.max(0, Math.min(1, v)) }
       function ez(v) { return v * v * (3 - 2 * v) }
-      var big = document.querySelector('.big'), me2 = document.querySelector('.me2'), sk = document.querySelector('.skills'), work = document.querySelector('a[href="#work"]'), shade = document.querySelector('.shade'), foot = document.querySelector('footer'), wd = document.getElementById('workdots');
+      var big = document.querySelector('.big'), me2 = document.querySelector('.me2'), sk = document.querySelector('.skills'), work = document.querySelector('a[href="#work"]'), shade = document.querySelector('.shade'), foot = document.querySelector('footer');
       var ball = { r: 0, x: 0, y: 0, d: 0 }, orbsvg = document.getElementById('orbrv'), pg2 = document.getElementById('pg2'), pic = orbsvg.querySelector('image');
       function paint(oy) {
         var y = ball.y + oy, r = ball.r, clip = 'circle(' + r + 'px at ' + ball.x + 'px ' + y + 'px)';
@@ -1421,7 +1427,6 @@
         me2.style.transform = 'translate(' + (-(1 - d) * 110) + '%,0)';
         shade.style.opacity = 1 - d; foot.style.opacity = 1 - d; foot.style.visibility = d < 1 ? 'visible' : 'hidden';
         orb.parentNode.style.opacity = 1 - d; svg.style.opacity = 1 - d;
-        wd.style.opacity = d; wd.style.visibility = d > 0 ? 'visible' : 'hidden';
         hero.classList.toggle('onblue', d > .5);
       }
       work.addEventListener('click', function (ev) { ev.preventDefault(); scrollTo({ top: track.offsetTop + track.offsetHeight - innerHeight, behavior: 'smooth' }) });
@@ -1588,10 +1593,10 @@
   </script>
   <script>
     (function () {
-      /* interactive blue-violet halftone dot matrix background for the Work view */
+      /* interactive dim silver halftone dot matrix behind ATHARVA BINDAL and Work */
       var c = document.getElementById('workdots'), hero = document.querySelector('.hero');
       if (!c || !hero) return;
-      var gl = c.getContext('webgl'); if (!gl) return;
+      var gl = c.getContext('webgl', { alpha: true, premultipliedAlpha: true }); if (!gl) return;
       function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o }
       var pr = gl.createProgram();
       gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
@@ -1605,8 +1610,8 @@
         '  float mdim=max(1.0,min(r.x,r.y));',
         '  float sp=clamp(mdim/dpr*0.032,16.0,26.0)*dpr;',
         '  vec2 base=floor(uv/sp);',
-        '  vec3 bg=vec3(0.016,0.016,0.086);',
-        '  vec3 col=bg;',
+        '  vec3 col=vec3(0.0);',
+        '  float alpha=0.0;',
         '  for(int ox=-1;ox<=1;ox++){',
         '    for(int oy=-1;oy<=1;oy++){',
         '      vec2 cell=base+vec2(float(ox),float(oy));',
@@ -1635,21 +1640,22 @@
         '      float amp=clamp(pow(wave,1.25)*0.86+boost*0.72,0.04,1.15);',
         '      vec2 push=dCss>0.5?normalize(away)*(aura*(0.24+vel*0.18)+ringSum*0.14)*sp:vec2(0.0);',
         '      vec2 pos=ctr+push;',
-        '      float rad=sp*0.43*clamp(amp,0.05,1.06);',
+        '      float rad=sp*0.42*clamp(amp,0.05,1.05);',
         '      float d=length(uv-pos);',
         '      float core=1.0-smoothstep(rad-0.9*dpr,rad+0.9*dpr,d);',
-        '      float halo=exp(-(d*d)/max(rad*rad*2.5,1.0))*0.20*amp;',
+        '      float halo=exp(-(d*d)/max(rad*rad*2.2,1.0))*0.06*amp;',
         '      float cMix=0.5+0.5*sin(p.x*2.3-p.y*1.9+t*0.42);',
-        '      vec3 blue=vec3(0.08,0.36,1.00);',
-        '      vec3 indigo=vec3(0.34,0.22,0.98);',
-        '      vec3 violet=vec3(0.60,0.14,0.95);',
-        '      vec3 dotCol=cMix<0.5?mix(blue,indigo,cMix*2.0):mix(indigo,violet,(cMix-0.5)*2.0);',
-        '      dotCol=mix(dotCol,vec3(0.46,0.80,1.00),clamp(boost*0.65,0.0,0.85));',
-        '      float lum=core*(0.16+0.92*min(amp,1.15))+halo;',
-        '      col=max(col,bg+dotCol*lum);',
+        '      vec3 s1=vec3(0.46,0.49,0.56);',
+        '      vec3 s2=vec3(0.68,0.72,0.78);',
+        '      vec3 s3=vec3(0.84,0.87,0.92);',
+        '      vec3 dotCol=cMix<0.5?mix(s1,s2,cMix*2.0):mix(s2,s3,(cMix-0.5)*2.0);',
+        '      dotCol=mix(dotCol,vec3(0.95,0.97,1.00),clamp(boost*0.55,0.0,0.8));',
+        '      float lum=clamp(core*(0.05+0.25*min(amp,1.0)+boost*0.20)+halo,0.0,0.62);',
+        '      col=max(col,dotCol*lum);',
+        '      alpha=max(alpha,lum);',
         '    }',
         '  }',
-        '  gl_FragColor=vec4(col,1.0);',
+        '  gl_FragColor=vec4(col,alpha);',
         '}'].join('\n')));
       gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return; gl.useProgram(pr);
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
@@ -1660,6 +1666,10 @@
       var ripples = new Float32Array(24), rIdx = 0, lastSpawn = 0, nowSec = 0;
       var dpr = Math.min(window.devicePixelRatio || 1, 2), tx = 0, ty = 0, x = 0, y = 0, act = 0, tact = 0, vel = 0, lx = 0, ly = 0, hasInit = false;
       var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function heroOnScreen() {
+        var b = hero.getBoundingClientRect();
+        return b.bottom > 0 && b.top < innerHeight;
+      }
       function addRipple(px, py, strength) {
         if (still) return;
         ripples[rIdx * 4] = px; ripples[rIdx * 4 + 1] = py;
@@ -1676,7 +1686,7 @@
         tx = p.x; ty = p.y; tact = 1;
         var step = Math.hypot(p.x - lx, p.y - ly) / dpr;
         vel = Math.min(1.5, vel + step * 0.015);
-        if (step > 42 && nowSec - lastSpawn > 0.14 && c.style.visibility === 'visible') {
+        if (step > 42 && nowSec - lastSpawn > 0.14 && heroOnScreen()) {
           addRipple(p.x, p.y, Math.min(1.0, 0.45 + step * 0.006));
           lastSpawn = nowSec;
         }
@@ -1686,13 +1696,13 @@
         var p = toLocal(e);
         if (!hasInit) { x = tx = lx = p.x; y = ty = ly = p.y; hasInit = true }
         tx = p.x; ty = p.y; tact = 1; vel = 1.2;
-        if (c.style.visibility === 'visible') addRipple(p.x, p.y, 1.15);
+        if (heroOnScreen()) addRipple(p.x, p.y, 1.15);
       });
       document.documentElement.addEventListener('pointerleave', function () { tact = 0 });
+      gl.clearColor(0, 0, 0, 0);
       (function draw(now) {
         nowSec = still ? 0 : (now || 0) / 1000;
-        var b = hero.getBoundingClientRect();
-        if (c.style.visibility === 'visible' && b.bottom > 0 && b.top < innerHeight) {
+        if (heroOnScreen()) {
           dpr = Math.min(window.devicePixelRatio || 1, 2);
           var w = Math.max(1, Math.round(c.clientWidth * dpr)), h = Math.max(1, Math.round(c.clientHeight * dpr));
           if (c.width !== w || c.height !== h) { c.width = w; c.height = h }
@@ -1700,6 +1710,7 @@
           x += (tx - x) * .14; y += (ty - y) * .14;
           act += (tact - act) * .08; vel *= .92;
           gl.viewport(0, 0, w, h);
+          gl.clear(gl.COLOR_BUFFER_BIT);
           gl.uniform2f(ur, w, h); gl.uniform2f(um, x, y);
           gl.uniform1f(ut, nowSec); gl.uniform1f(ud, dpr);
           gl.uniform1f(ua, act); gl.uniform1f(uv, vel);
